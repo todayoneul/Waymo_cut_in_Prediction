@@ -1,0 +1,54 @@
+{
+  "folds": [
+    "fold-1",
+    "fold-2",
+    "fold-3",
+    "fold-4",
+    "fold-5"
+  ],
+  "outer_n": 117502,
+  "positives": 1585,
+  "pooled_ap": 0.6241030132853376,
+  "fold_ap": {
+    "fold-1": 0.6494566689388751,
+    "fold-2": 0.6476066358530406,
+    "fold-3": 0.6518616380787297,
+    "fold-4": 0.6652331113362293,
+    "fold-5": 0.630971312517775
+  },
+  "mean_fold_ap": 0.6490258733449299,
+  "confusion": [
+    [
+      115515,
+      402
+    ],
+    [
+      683,
+      902
+    ]
+  ],
+  "lead_bins": [
+    {
+      "lower_s": 0,
+      "upper_s": 1,
+      "found": 251,
+      "positives": 336,
+      "recall": 0.7470238095238095
+    },
+    {
+      "lower_s": 1,
+      "upper_s": 2,
+      "found": 425,
+      "positives": 605,
+      "recall": 0.7024793388429752
+    },
+    {
+      "lower_s": 2,
+      "upper_s": 3,
+      "found": 226,
+      "positives": 643,
+      "recall": 0.3514774494556765
+    }
+  ],
+  "positives_missing_time": 1
+}

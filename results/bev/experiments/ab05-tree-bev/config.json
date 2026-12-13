@@ -1,10 +1,11 @@
 {
   "sources": {
-    "combine_tree.py": "aab283288bb3f7d27f944e85524f22671ccc9623282977023288229776467192",
+    "combine_tree.py": "2ab79b6c56e1568b704d64eeab00e1bde0449e8dcd55c0f31d3235e93e9cebac",
     "train.py": "f107d66f25732b6ca92011e4d343c94af6cb3c75694a6cf010a7d71f17f5b9c9",
     "compare_cv.py": "7e02f787b426d8008a4ae3ff440b75a32a654d6c8a8eab173162998eddcdc3ee",
     "train_inputs.py": "4916c73c62a17d8d3db64fbee90c05cdbf75f572197cd06f595244c45f7b0ba9"
   },
   "sklearn": "1.9.1",
-  "base_run": "cv-20cm-11f-resnet-crop"
+  "base_run": "cv-20cm-11f-resnet-crop",
+  "bev_rescore_workers": 4
 }

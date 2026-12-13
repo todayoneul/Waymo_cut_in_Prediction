@@ -49,15 +49,20 @@ def bev_scores(data, folds, device, limit=None, workers=4):
     model = train.network(data.in_channels, "20cm", args["width"], args["dropout"], True, model_type="resnet",
                           time_head=True, target_crop=True, time_detach=True).to(device)
     loader = train.make_loader(data, args["batch"], workers, device)
-    scores = {"monitor": np.full(len(data), np.nan), "outer": np.full(len(data), np.nan)}
+    # Monitor partitions overlap across folds, so monitor scores are kept per fold. Outer partitions are disjoint.
+    scores = {"monitor": {}, "outer": np.full(len(data), np.nan)}
     check = []
     for k, fit, monitor, outer in folds:
         summary = read(BASE / f"fold-{k}" / "summary.json")
         state = torch.load(BASE / f"fold-{k}" / "best.pt", map_location=device, weights_only=True)
         model.load_state_dict(state)
-        for name, idx in (("monitor", monitor), ("outer", outer)):
-            idx = idx[:limit] if limit else idx
-            scores[name][idx] = train.predict(model, loader, idx, device, summary["prior_shift_logit"], True)[0]
+        mon = monitor[:limit] if limit else monitor
+        scores["monitor"][k] = np.full(len(data), np.nan)
+        scores["monitor"][k][mon] = train.predict(model, loader, mon, device, summary["prior_shift_logit"], True)[0]
+        idx = outer[:limit] if limit else outer
+        scores["outer"][idx] = train.predict(model, loader, idx, device, summary["prior_shift_logit"], True)[0]
+        mon_gap = abs(average_precision_score(data.y[mon], scores["monitor"][k][mon]) - summary["best_monitor_ap"])
+        require(limit or mon_gap < 1e-4, f"fold {k}: monitor AP differs from training by {mon_gap}")
         stored = records(BASE / f"fold-{k}" / "predictions.csv")
         n = limit or len(stored)
         require([r["sample_id"] for r in stored[:n]] == [data.rows[i]["sample_id"] for i in outer[:n]],
@@ -66,7 +71,7 @@ def bev_scores(data, folds, device, limit=None, workers=4):
         diff = float(np.abs(saved - scores["outer"][outer[:n]]).max())
         labels = data.y[outer[:n]]
         ap_gap = abs(average_precision_score(labels, saved) - average_precision_score(labels, scores["outer"][outer[:n]]))
-        check.append(dict(fold=k, max_abs_prob_diff=diff, ap_diff=float(ap_gap)))
+        check.append(dict(fold=k, max_abs_prob_diff=diff, ap_diff=float(ap_gap), monitor_ap_diff=float(mon_gap)))
         # cuDNN kernels are not bitwise deterministic. Require numerically equivalent scores and AP.
         require(diff < 1e-3 and ap_gap < 1e-4, f"fold {k}: rescored outer differs ({diff}, AP {ap_gap})")
         print(f"fold {k}: BEV rescored, max |diff| {diff:.2e}, AP diff {ap_gap:.2e}", flush=True)
@@ -126,14 +131,14 @@ def main():
         s["tree_pool76"][outer] = boosting(*TREE, class_weight="balanced").fit(x76[pool], y[pool]).predict_proba(x76[outer])[:, 1]
         s["bev"][outer] = bev["outer"][outer]
         s["rank"][outer] = (rank(s["tree_fit"][outer]) + rank(s["bev"][outer])) / 2
-        z_mon = np.column_stack((logit(mon_tree[monitor]), logit(bev["monitor"][monitor])))
+        z_mon = np.column_stack((logit(mon_tree[monitor]), logit(bev["monitor"][k][monitor])))
         z_out = np.column_stack((logit(s["tree_fit"][outer]), logit(s["bev"][outer])))
         stacker = make_pipeline(StandardScaler(), LogisticRegression()).fit(z_mon, y[monitor])
         s["stack"][outer] = stacker.predict_proba(z_out)[:, 1]
         lr = stacker[-1]
         weights.append(dict(fold=k, coef_tree=float(lr.coef_[0, 0]), coef_bev=float(lr.coef_[0, 1]),
                             intercept=float(lr.intercept_[0])))
-        mon = {"tree_fit": mon_tree[monitor], "bev": bev["monitor"][monitor], "stack": stacker.predict_proba(z_mon)[:, 1]}
+        mon = {"tree_fit": mon_tree[monitor], "bev": bev["monitor"][k][monitor], "stack": stacker.predict_proba(z_mon)[:, 1]}
         row = dict(fold=k)
         for name in s:
             row[name] = float(average_precision_score(y[outer], s[name][outer]))
@@ -179,7 +184,8 @@ def main():
     with (OUT / "paired.json").open("x", encoding="utf8", newline="\n") as f:
         json.dump(result, f, indent=2, allow_nan=False)
         f.write("\n")
-    np.savez_compressed(OUT / "scores.npz", sample_id=np.array(ids), monitor_bev=bev["monitor"], **s)
+    np.savez_compressed(OUT / "scores.npz", sample_id=np.array(ids), **s,
+                        **{f"monitor_bev_{k}": v for k, v in bev["monitor"].items()})
     print(json.dumps(result["models"], indent=2))
 
 

@@ -57,7 +57,10 @@ def pick_device(name):
 
 class Sequences(Dataset):
     def __init__(self, directory, count, resolution, frames, channels, mirror=False, return_time=False,
-                 target_crop=False, paths=None, expected_split="train"):
+                 target_crop=False, paths=None, expected_split="train", mask_others=False):
+        self.mask_others = mask_others
+        if mask_others and channels != "all":
+            raise ValueError("mask_others requires all channels")
         self.mirror = mirror
         self.return_time = return_time
         self.target_crop = target_crop
@@ -108,6 +111,8 @@ class Sequences(Dataset):
             vehicles = np.unpackbits(arrays["cars_" + self.resolution][-self.frames:, self.vehicle_layers], axis=-1)
             target_xy = arrays["centers"][-1, 1]
             target_on_right = self.mirror and target_xy[1] < 0
+        if self.mask_others:
+            vehicles[:, 2] = 0  # mask all frames before generating either view
         planes = np.concatenate((maps, vehicles.reshape(-1, *vehicles.shape[-2:])))
         if target_on_right:
             # Mirror about the reference vehicle's row (row r <-> H - r) so the target is always on the left (+y),
@@ -740,6 +745,7 @@ def main():
     p.add_argument("--resolution", choices=["1m", "20cm"], default="1m")
     p.add_argument("--frames", choices=[1, 11], type=int, default=1)
     p.add_argument("--channels", choices=["all", "pair", "pair-map"], default="all")
+    p.add_argument("--mask-others", action="store_true", help="Train-only ablation: keep other-vehicle planes but zero their contents")
     p.add_argument("--model", choices=["cnn", "resnet"], default="cnn")
     p.add_argument("--target-crop", action="store_true",
                    help="Add a 20 cm target-centered crop branch (80x200) fused into ResNet head")
@@ -786,11 +792,13 @@ def main():
         p.error("BatchNorm requires --batch >= 2")
     if args.tune and args.fold == 0:
         p.error("--tune needs a single --fold")
+    if args.mask_others and (args.final or args.channels != "all"):
+        p.error("--mask-others requires --channels all and Train-only mode")
     if args.final and args.tune:
         p.error("--final cannot be combined with --tune")
     has_time = args.time_weight > 0
     data = Sequences(args.data, args.shards, args.resolution, args.frames, args.channels, args.mirror,
-                     return_time=has_time, target_crop=args.target_crop)
+                     return_time=has_time, target_crop=args.target_crop, mask_others=args.mask_others)
     device = pick_device(args.device)
     model = network(data.in_channels, args.resolution, args.width, args.dropout, not args.no_batchnorm,
                     args.activation, model_type=args.model, time_head=has_time,

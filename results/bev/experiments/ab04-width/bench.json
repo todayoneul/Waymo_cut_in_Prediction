@@ -1,0 +1,43 @@
+{
+  "batch": 64,
+  "input": "35x240x480 + 35x80x200, 5% occupied",
+  "gpu": "NVIDIA GeForce RTX 5070",
+  "widths": {
+    "32": {
+      "channels": [
+        32,
+        64,
+        128
+      ],
+      "parameters": 596642,
+      "forward_gflops_per_sample": 1.989427456,
+      "train_step_peak_gib": 4.007530689239502,
+      "train_step_ms": 63.74454999968293,
+      "inference_ms_per_batch": 22.246649999942747
+    },
+    "48": {
+      "channels": [
+        48,
+        96,
+        192
+      ],
+      "parameters": 992866,
+      "forward_gflops_per_sample": 2.276954368,
+      "train_step_peak_gib": 4.097792625427246,
+      "train_step_ms": 70.15699999965364,
+      "inference_ms_per_batch": 24.358000000120228
+    },
+    "64": {
+      "channels": [
+        64,
+        128,
+        256
+      ],
+      "parameters": 1542178,
+      "forward_gflops_per_sample": 2.652832,
+      "train_step_peak_gib": 4.220180511474609,
+      "train_step_ms": 74.7888500004592,
+      "inference_ms_per_batch": 25.861550000627176
+    }
+  }
+}

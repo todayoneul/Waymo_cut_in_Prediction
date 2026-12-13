@@ -19,7 +19,9 @@ def digest(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
-    out = parser.parse_args().run
+    parser.add_argument("--workers", type=int, help="DataLoader workers for the resumed folds (loading only)")
+    cli = parser.parse_args()
+    out = cli.run
     meta = json.loads((out / "run.json").read_text(encoding="utf8"))
     args = argparse.Namespace(**meta["args"])
     args.repo, args.data, args.out = Path.cwd(), Path(args.data), out
@@ -45,6 +47,9 @@ def main():
                      **({"mask_others": True} if getattr(args, "mask_others", False) else {}))
     if data.digests != meta["manifests_sha256"]:
         raise RuntimeError("Train manifests changed")
+    if cli.workers is not None:
+        # Workers only read and decode samples; the sample order is fixed by the seed in the main process.
+        args.workers = cli.workers
     device = train.pick_device(args.device)
     loader = train.make_loader(data, args.batch, args.workers, device)
     for fold, fit, monitor, outer in train.fold_partitions(data.y, data.groups, args.seed):
@@ -54,6 +59,10 @@ def main():
             continue
         if folder.exists():
             raise RuntimeError(f"Move the interrupted {folder} aside before resuming")
+        record = out / "resume.json"
+        log = json.loads(record.read_text(encoding="utf8")) if record.exists() else []
+        log.append(dict(fold=fold, workers=args.workers))
+        record.write_text(json.dumps(log, indent=2) + "\n", encoding="utf8")
         run_fold(args, data, loader, fold, fit, monitor, outer, device)
 
 

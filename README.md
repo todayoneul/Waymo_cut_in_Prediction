@@ -178,4 +178,18 @@ python scripts/bev/train.py --resolution 20cm --frames 11 --channels all --shard
 python scripts/bev/report.py data/training_runs/reproduce-cv
 ~~~
 
+최종 모델의 설계를 사후 검증한 다섯 실험의 결과와 해석은 [results/bev/experiments](results/bev/experiments/README.md)에 있다. 아래 OPTS는 위 학습 명령에서 --out을 뺀 옵션이다. 모든 실험은 Train만 사용한다.
+
+~~~sh
+python scripts/bev/train.py OPTS --mask-others --out data/training_runs/ab01-mask-others
+python scripts/bev/train_velocity.py OPTS --out data/training_runs/ab02-velocity
+python scripts/bev/train_pool.py OPTS --pool avg --out data/training_runs/ab03-avg
+python scripts/bev/train.py OPTS --width 64 --out data/training_runs/ab04-w64
+python scripts/bev/report.py data/training_runs/ab02-velocity
+python scripts/bev/compare_cv.py data/training_runs/ab02-velocity
+python scripts/bev/combine_tree.py
+~~~
+
+compare_cv.py는 기준 실행 cv-20cm-11f-resnet-crop과 표본, fold, 라벨이 같은지 확인한 뒤 fold별 AP 차이와 주행 구간 단위 bootstrap 구간을 출력한다. combine_tree.py는 기준 실행의 fold별 가중치(best.pt)가 필요하다. 중단된 실행은 resume_cv.py로 끝난 fold를 유지한 채 재개한다.
+
 최종 학습을 재현할 때만 위 학습 명령에서 --fold 0을 --final로, 출력 폴더명을 reproduce-final로 변경한다. 이 명령은 Validation 12개 샤드까지 평가한다. 단순히 결과를 확인할 때에는 저장된 요약표를 사용한다. Test 평가는 포함하지 않는다. Mac에서는 결과 파일을 그대로 열 수 있다. CUDA 실행 수치의 재현은 위 환경을 기준으로 한다.

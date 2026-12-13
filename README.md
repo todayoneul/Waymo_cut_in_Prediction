@@ -95,7 +95,7 @@ src/
   bev_sequence.py       과거 1초 BEV ZIP 만들기·읽기 (build_bev Colab과 로컬 검사가 함께 사용)
   plots/                그림 공통 스타일(style), 도로 장면(scene), 구축 과정(pipeline), 데이터 분석(analysis), 성능(results)
 scripts/
-  bev/                  Part D BEV 학습·탐색·기록 도구 (아래 Part D · BEV 학습과 기록)
+  bev/                  Part D BEV 학습·평가 도구 (아래 Part D · BEV 학습과 기록)
   check_bev_sequence.py BEV ZIP 하나를 표와 대조하고 양성·음성 비교 GIF 저장
   train_baseline.py     로지스틱 회귀·랜덤 포레스트·트리 부스팅 × 기본 8개·움직임 64개·선택 76개·전체 99개
   plot_results.py       train CV 결과 그림 4장 → figures/model_results/ (train_baseline.py 다음에 실행)
@@ -167,38 +167,15 @@ uv run --python 3.12 scripts/check_bev_sequence.py data/bev_sequences/train_0000
 
 ### Part D · BEV 학습과 기록
 
-`scripts/bev/`는 64개 BEV ZIP으로 CNN을 학습하고 그 과정을 기록하는 도구다. 모든 명령은 저장소 루트에서 실행한다. 실행 결과는 Git에서 제외되는 `data/training_runs/<실험 이름>/`에 쌓이고, 보고서에 쓸 실험만 `publish.py`로 `results/bev/`에 옮겨 커밋한다.
+**최종 모델은 20 cm · 11프레임 ResNet + 상대 차량 crop + 독립 시간 출력이다.** [설계와 결과](results/bev/README.md)에서 비교표, 평가 기준과 한계를 확인할 수 있다. Windows와 Mac에서 동일한 저장소의 main을 기준으로 한다. 인자 없이 실행하면 비교용 CNN이 선택되므로 아래 명령을 사용한다.
 
-| 파일 | 하는 일 |
-|---|---|
-| `check_data.py` | 64개 ZIP의 표본 ID·분할·주행 구간·라벨·진입 시간을 `data/dataset/`과 대조한다. `--crc`는 ZIP 손상까지 검사한다 |
-| `bench_loader.py` | DataLoader worker 수별 로딩 속도와 epoch당 로딩 시간을 잰다 |
-| `lr_find.py` | 학습률을 지수적으로 올리며 손실을 기록하는 학습률 범위 시험. 추천값은 탐색 상한으로 쓴다 |
-| `search.py` | fold 1의 학습 구간 안에서 학습률·너비·dropout·weight decay·batch를 무작위 탐색한다. fold 1의 평가 구간은 쓰지 않는다 |
-| `train.py` | Train 주행 구간 5-fold 학습. 학습 구간을 다시 나눈 내부 검증 AP로 early stopping과 학습률 감소를 정하고, 최고 가중치를 복원해 평가 구간에 한 번 적용한다 |
-| `report.py` | fold별 학습 곡선(`learning.png`)과 PR 곡선·혼동행렬·진입까지 남은 시간별 Recall(`evaluation.png`) |
-| `elbow.py` | 기본 숫자 8개로 주행 상황을 K-Means로 묶고 inertia·silhouette로 군집 수를 비교한다 |
-| `publish.py` | 끝난 실험의 설정·학습 이력·지표·그림을 `results/bev/<이름>/`으로 복사한다 |
+실측 환경은 Windows 11, Python 3.13.11, RTX 5070, CUDA 13.0, PyTorch 2.9.1+cu130, NumPy 2.5.5, scikit-learn 1.9.1, Matplotlib 3.10.9이다. 저장소 루트에서 실행한다. 데이터는 data/bev_sequences에 둔다. 새 출력 경로를 사용하며 기존 결과가 있으면 중단한다.
 
-모델은 3×3 합성곱(stride 2)·BatchNorm·ReLU 블록 3개, 3×6 공간 격자 평균, 64-unit 완전연결·BatchNorm·ReLU 은닉층으로 구성되고 He 초기화를 쓴다. 11프레임 입력은 지도 2채널을 한 번, 차량 3채널(기준·상대·주변)을 프레임마다 쌓아 35채널이다. 20cm 입력은 먼저 5×5 stride-5 합성곱으로 1m 격자 크기에 맞춘 뒤 같은 블록을 지나므로 두 해상도의 수용영역이 같다. 학습은 양성 전부와 그 4배의 음성을 epoch마다 새로 뽑아 진행하고, 평가 점수에는 이 재추출로 생긴 확률 편향을 되돌리는 보정을 적용한다.
+~~~sh
+python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu130
+python -m pip install -r scripts/bev/requirements.txt
+python scripts/bev/train.py --resolution 20cm --frames 11 --channels all --shards 40 --model resnet --target-crop --time-weight 1 --time-detach --width 48 --dropout 0.2 --lr 0.003 --clip 1 --weight-decay 0.0001 --batch 64 --workers 8 --device cuda --seed 1729 --fold 0 --out data/training_runs/reproduce-cv
+python scripts/bev/report.py data/training_runs/reproduce-cv
+~~~
 
-라이브러리는 팀 스크립트와 같은 Python 3.12·numpy 2.5.5·scikit-learn 1.9.1·matplotlib 3.10.9에 torch 2.9.1을 더해 `scripts/bev/requirements.txt`에 고정했다. scikit-learn 버전이 같아야 BEV의 5개 평가 fold가 `train_baseline.py`의 fold와 표본 단위까지 같아져 트리 모델과 fold별로 짝지어 비교할 수 있다. macOS(MPS)와 CPU에서는 다른 팀 스크립트처럼 uv로 실행한다.
-
-```sh
-uv run --python 3.12 --with-requirements scripts/bev/requirements.txt scripts/bev/check_data.py --crc --out data/training_runs/audit.json
-uv run --python 3.12 --with-requirements scripts/bev/requirements.txt scripts/bev/train.py --resolution 1m --frames 11 --device mps --fold 1 --epochs 3 --out data/training_runs/smoke-1m-11f
-```
-
-NVIDIA GPU에서는 CUDA용 torch를 설치한 Python 3.12 이상 환경에 나머지 버전을 맞춘 뒤 `python`으로 실행한다.
-
-```sh
-pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu130
-pip install numpy==2.5.5 scikit-learn==1.9.1 matplotlib==3.10.9
-python scripts/bev/lr_find.py --resolution 1m --frames 11 --device cuda --out data/training_runs/lr-1m-11f
-python scripts/bev/search.py --resolution 1m --frames 11 --device cuda --lr-min 5e-4 --lr-max 6e-3 --out data/training_runs/search-1m-11f
-python scripts/bev/train.py --resolution 1m --frames 11 --device cuda --fold 0 --lr 5.6e-3 --width 32 --weight-decay 1e-4 --batch 32 --out data/training_runs/cv-1m-11f
-python scripts/bev/report.py data/training_runs/cv-1m-11f
-python scripts/bev/publish.py data/training_runs/cv-1m-11f
-```
-
-`train.py`의 기본값은 epoch 상한 100, 내부 검증 AP가 0.001을 넘게 오르지 않은 epoch가 4번째면 학습률 절반, 8번째면 중단, 양성:음성 1:4, seed 1729다. 전체 옵션은 `--help`로 본다. `run.json`에는 설정, 입력 채널·파라미터 수, Git 커밋, `train.py`의 SHA-256, 라이브러리 버전과 GPU가 남는다. 서로 비교하는 실행은 `run.json`의 scikit-learn 버전이 같아야 같은 fold를 쓴다. `results/bev/`에는 표본별 점수(`predictions.csv`), 구간 목록(`groups.csv`), 가중치(`best.pt`)를 올리지 않는다.
+최종 학습을 재현할 때만 위 학습 명령에서 --fold 0을 --final로, 출력 폴더명을 reproduce-final로 변경한다. 이 명령은 Validation 12개 샤드까지 평가한다. 단순히 결과를 확인할 때에는 저장된 요약표를 사용한다. Test 평가는 포함하지 않는다. Mac에서는 결과 파일을 그대로 열 수 있다. CUDA 실행 수치의 재현은 위 환경을 기준으로 한다.

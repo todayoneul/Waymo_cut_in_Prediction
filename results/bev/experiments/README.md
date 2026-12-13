@@ -18,12 +18,13 @@
 
 ## 실행 기록과 재발 방지
 
-- 1번 실험의 fold 2가 10 epoch에서 멈췄다. 실행한 터미널 세션이 닫히면서 학습 프로세스도 함께 종료되었다. train.py는 optimizer 상태를 저장하지 않으므로 fold 1 결과는 유지하고, fold 2부터 같은 seed와 설정으로 다시 학습했다(resume_mask.py). 중단된 기록은 로컬에 interrupted-2-epoch10으로 남겼다. 이후 장시간 실행은 Start-Process로 분리하고 끝난 fold를 건너뛰는 방식으로 재개한다.
+- 1번 실험의 fold 2가 10 epoch에서 멈췄다. 실행한 터미널 세션이 닫히면서 학습 프로세스도 함께 종료되었다. train.py는 optimizer 상태를 저장하지 않으므로 fold 1 결과는 유지하고, fold 2부터 같은 seed와 설정으로 다시 학습했다. 중단된 기록은 로컬에 interrupted-2-epoch10으로 남겼다. 이후 장시간 실행은 Start-Process로 분리한다. 재개는 resume_cv.py로 한다. run.json의 설정과 코드 해시를 확인하고, 끝난 fold는 그대로 두며 나머지 fold를 epoch 1부터 다시 학습한다. 주변 차량 마스킹, 속도 평면, 풀링 변경 실험을 모두 같은 파일로 재개한다.
 - PowerShell Set-Content로 저장한 파이썬 파일은 CRLF 줄바꿈이 되어 git diff --check에서 공백 오류로 커밋이 멈춘다. 새 파일은 Python에서 newline을 LF로 지정해 저장한다.
 - 같은 가중치로 BEV 점수를 다시 계산하면 cuDNN 연산 순서 때문에 확률이 최대 0.00011 달라질 수 있다. 다섯 fold 모두 AP는 같았다. 재계산 검사는 확률 차이 0.001과 AP 차이 0.0001을 기준으로 한다.
 - inputs.npz는 Train, Validation, Test를 한 배열에 담는다. train_inputs.py는 앞쪽 Train 117,502행만 읽고 BEV 표본 ID 집합과 일치할 때만 사용한다. labels.csv 전체를 읽는 src.dataset.load_dataset은 이 실험들에서 사용하지 않는다.
 - BEV monitor 구간은 early stopping과 결합 가중치 적합에 모두 쓰인다. 결합 가중치가 BEV 쪽으로 약간 낙관적일 수 있다.
 - 자동 커밋은 git diff --check에서 README 끝의 빈 줄 때문에 멈췄다. 결과 파일을 쓰는 코드는 끝 줄바꿈을 하나만 남긴다. 줄바꿈 정리는 이번에 추가한 파일에만 적용하고, 팀이 작성한 check_data.py, elbow.py, report.py는 원래 CRLF 그대로 둔다.
+- 3번 최대 풀링 실행의 fold 4가 23 epoch에서 Windows 오류 1455(페이징 파일 부족)로 멈췄다. DataLoader 작업자 8개가 공유 메모리를 만들 때 다른 프로그램과 겹쳐 가상 메모리 한도에 걸린 것으로 본다. 재개 시점의 가상 메모리 여유는 40.5 GB였다. 같은 설정의 작업자 8개로 fold 4부터 다시 학습했고 중단 기록은 interrupted-4-epoch23으로 남겼다. 작업자 수는 표본 순서에 영향을 주지 않는다. 표본 추출은 주 프로세스에서 seed로 정해진다.
 
 ## 결과
 

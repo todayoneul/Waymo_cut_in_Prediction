@@ -105,9 +105,11 @@ def paired_ci(y, groups, base, candidate, repeats=1000):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
+    parser.add_argument("--against", type=Path, default=BASE, help="Reference run (default: the final model's CV)")
     args = parser.parse_args()
     require(args.run.resolve().parent == ROOT.resolve() and args.run.name.startswith("ab"), "ablation runs only")
-    keys, y, base, ref = load(BASE)
+    require(args.against.resolve().parent == ROOT.resolve(), "reference must be under data/training_runs")
+    keys, y, base, ref = load(args.against)
     other, _, candidate, result = load(args.run)
     require(keys == other, "fold/sample/segment/label/time mismatch")
     diff = [a["ap"]-b["ap"] for a,b in zip(result["folds"], ref["folds"])]

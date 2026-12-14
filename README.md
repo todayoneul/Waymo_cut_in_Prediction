@@ -178,15 +178,17 @@ python scripts/bev/train.py --resolution 20cm --frames 11 --channels all --shard
 python scripts/bev/report.py data/training_runs/reproduce-cv
 ~~~
 
-최종 모델의 설계를 사후 검증한 다섯 실험의 결과와 해석은 [results/bev/experiments](results/bev/experiments/README.md)에 있다. 아래 OPTS는 위 학습 명령에서 --out을 뺀 옵션이다. 모든 실험은 Train만 사용한다.
+최종 모델의 설계를 사후 검증한 실험과 개선 사항을 함께 적용한 결합 실험의 결과와 해석은 [results/bev/experiments](results/bev/experiments/README.md)에 있다. 아래 OPTS는 위 학습 명령에서 --out을 뺀 옵션이다. 모든 실험은 Train만 사용한다.
 
 ~~~sh
 python scripts/bev/train.py OPTS --mask-others --out data/training_runs/ab01-mask-others
 python scripts/bev/train_velocity.py OPTS --out data/training_runs/ab02-velocity
 python scripts/bev/train_pool.py OPTS --pool avg --out data/training_runs/ab03-avg
 python scripts/bev/train.py OPTS --width 64 --out data/training_runs/ab04-w64
+python scripts/bev/train_combo.py OPTS --width 64 --out data/training_runs/ab06-combo
 python scripts/bev/report.py data/training_runs/ab02-velocity
 python scripts/bev/compare_cv.py data/training_runs/ab02-velocity
+python scripts/bev/compare_cv.py data/training_runs/ab06-combo --against data/training_runs/ab02-velocity
 python scripts/bev/combine_tree.py
 ~~~
 

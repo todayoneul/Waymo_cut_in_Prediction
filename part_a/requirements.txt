@@ -1,0 +1,14 @@
+# 실행 환경. 가상환경은 uv로 관리한다. Python 3.12. 저장소 루트에서 실행한다.
+#   uv venv --python 3.12
+#   uv pip install -r requirements.txt
+# scikit-learn 버전이 같아야 5개 평가 fold가 scripts/train_baseline.py의 fold와 같아진다.
+numpy==2.5.5
+scikit-learn==1.9.1
+matplotlib==3.10.9
+pandas==3.1.1
+xgboost==3.4.1
+lightgbm==4.7.0
+
+# 노트북 실행 도구
+jupyterlab
+ipykernel

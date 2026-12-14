@@ -1,0 +1,975 @@
+{
+  "stage": "0-1",
+  "feature_set": "selected_76",
+  "data_hash": "6bb9c9f490aee23420a11d89e4f4d81dd330ea32142a977019510a66d444520b",
+  "fold_hash": "254c96d3f7748cbd849ba05694f0596d741eb83cc69021ddee5970d4490001d9",
+  "counts": {
+    "train": 117502,
+    "positive": 1585
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0"
+  },
+  "machine": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "processor": "arm",
+    "cpus": 12,
+    "threads": 4
+  },
+  "threads": 4,
+  "a0_reproduced": false,
+  "a0_stored": {
+    "average_precision": 0.8264832381571161,
+    "f1": 0.7675528289025222,
+    "threshold": 0.9360475484083377,
+    "precision": 0.8346923647146034,
+    "recall": 0.7104100946372239
+  },
+  "ap_function_max_abs_diff": 2.220446049250313e-16,
+  "experiments": {
+    "A0": {
+      "model": "hgb",
+      "balanced": true,
+      "params": {
+        "categorical_features": "from_dtype",
+        "class_weight": "balanced",
+        "early_stopping": false,
+        "interaction_cst": null,
+        "l2_regularization": 1.0,
+        "learning_rate": 0.07,
+        "loss": "log_loss",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 200,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 60,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "random_state": 1729,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "metrics": {
+        "average_precision": 0.8255561161012904,
+        "positive_rate": 0.013489132099879151,
+        "roc_auc": 0.9894017717289231,
+        "threshold": 0.9477069628813505,
+        "precision": 0.8640316205533597,
+        "recall": 0.689589905362776,
+        "f1": 0.7670175438596492,
+        "true_negative": 115745,
+        "false_positive": 172,
+        "false_negative": 492,
+        "true_positive": 1093,
+        "fold_ap": [
+          0.8543518532168447,
+          0.7971024242851631,
+          0.7967002344498298,
+          0.855383121924236,
+          0.8238404950952981
+        ],
+        "recall_by_lead_1s": {
+          "0-1s": {
+            "found": 305,
+            "total": 336,
+            "recall": 0.9077380952380952
+          },
+          "1-2s": {
+            "found": 515,
+            "total": 605,
+            "recall": 0.8512396694214877
+          },
+          "2-3s": {
+            "found": 273,
+            "total": 643,
+            "recall": 0.42457231726283046
+          }
+        },
+        "recall_by_lead_half": {
+          "0-0.5s": {
+            "found": 85,
+            "total": 99,
+            "recall": 0.8585858585858586
+          },
+          "0.5-1s": {
+            "found": 220,
+            "total": 237,
+            "recall": 0.9282700421940928
+          },
+          "1-1.5s": {
+            "found": 274,
+            "total": 296,
+            "recall": 0.9256756756756757
+          },
+          "1.5-2s": {
+            "found": 241,
+            "total": 309,
+            "recall": 0.7799352750809061
+          },
+          "2-2.5s": {
+            "found": 184,
+            "total": 345,
+            "recall": 0.5333333333333333
+          },
+          "2.5-3s": {
+            "found": 89,
+            "total": 298,
+            "recall": 0.2986577181208054
+          }
+        },
+        "ap_by_lead_1s": {
+          "0-1s": 0.901062461135636,
+          "1-2s": 0.8648133058839093,
+          "2-3s": 0.49651313307729555
+        },
+        "ap_by_reference_type": {
+          "waymo_sdc": 0.8725345081779431,
+          "other_vehicle": 0.809873143360779
+        }
+      },
+      "seconds_per_fold": [
+        8.310372791951522,
+        8.253927916055545,
+        8.25283566606231,
+        8.222854499937966,
+        8.295680374954827
+      ],
+      "at_a0_precision": {
+        "threshold": 0.9477069628813505,
+        "precision": 0.8640316205533597,
+        "recall": 0.689589905362776,
+        "true_positive": 1093,
+        "false_positive": 172,
+        "early_2_3s_found": 273,
+        "early_2_3s_total": 643,
+        "recall_by_lead_half": {
+          "0-0.5s": {
+            "found": 85,
+            "total": 99,
+            "recall": 0.8585858585858586
+          },
+          "0.5-1s": {
+            "found": 220,
+            "total": 237,
+            "recall": 0.9282700421940928
+          },
+          "1-1.5s": {
+            "found": 274,
+            "total": 296,
+            "recall": 0.9256756756756757
+          },
+          "1.5-2s": {
+            "found": 241,
+            "total": 309,
+            "recall": 0.7799352750809061
+          },
+          "2-2.5s": {
+            "found": 184,
+            "total": 345,
+            "recall": 0.5333333333333333
+          },
+          "2.5-3s": {
+            "found": 89,
+            "total": 298,
+            "recall": 0.2986577181208054
+          }
+        }
+      },
+      "run_folder": "runs/selected_76/A0/cd13c4dc77341b2a"
+    },
+    "A1": {
+      "model": "xgboost",
+      "balanced": false,
+      "params": {
+        "objective": "binary:logistic",
+        "base_score": null,
+        "booster": null,
+        "callbacks": null,
+        "colsample_bylevel": null,
+        "colsample_bynode": null,
+        "colsample_bytree": null,
+        "device": "cpu",
+        "early_stopping_rounds": null,
+        "enable_categorical": true,
+        "eval_metric": null,
+        "feature_types": null,
+        "feature_weights": null,
+        "gamma": null,
+        "grow_policy": "lossguide",
+        "importance_type": null,
+        "interaction_constraints": null,
+        "learning_rate": 0.07,
+        "max_bin": null,
+        "max_cat_threshold": null,
+        "max_cat_to_onehot": null,
+        "max_delta_step": null,
+        "max_depth": 0,
+        "max_leaves": 15,
+        "min_child_weight": null,
+        "missing": NaN,
+        "monotone_constraints": null,
+        "multi_strategy": null,
+        "n_estimators": 200,
+        "n_jobs": 4,
+        "num_parallel_tree": null,
+        "random_state": 1729,
+        "reg_alpha": null,
+        "reg_lambda": 1.0,
+        "sampling_method": null,
+        "scale_pos_weight": 1.0,
+        "subsample": null,
+        "tree_method": "hist",
+        "validate_parameters": null,
+        "verbosity": null
+      },
+      "metrics": {
+        "average_precision": 0.8160081848947346,
+        "positive_rate": 0.013489132099879151,
+        "roc_auc": 0.9894510999644068,
+        "threshold": 0.33094584941864014,
+        "precision": 0.801980198019802,
+        "recall": 0.7154574132492113,
+        "f1": 0.7562520840280094,
+        "true_negative": 115637,
+        "false_positive": 280,
+        "false_negative": 451,
+        "true_positive": 1134,
+        "fold_ap": [
+          0.8444821801943504,
+          0.8011331902309766,
+          0.7821733371829815,
+          0.8403630126228009,
+          0.8146370178351303
+        ],
+        "recall_by_lead_1s": {
+          "0-1s": {
+            "found": 308,
+            "total": 336,
+            "recall": 0.9166666666666666
+          },
+          "1-2s": {
+            "found": 518,
+            "total": 605,
+            "recall": 0.856198347107438
+          },
+          "2-3s": {
+            "found": 308,
+            "total": 643,
+            "recall": 0.47900466562986005
+          }
+        },
+        "recall_by_lead_half": {
+          "0-0.5s": {
+            "found": 86,
+            "total": 99,
+            "recall": 0.8686868686868687
+          },
+          "0.5-1s": {
+            "found": 222,
+            "total": 237,
+            "recall": 0.9367088607594937
+          },
+          "1-1.5s": {
+            "found": 273,
+            "total": 296,
+            "recall": 0.9222972972972973
+          },
+          "1.5-2s": {
+            "found": 245,
+            "total": 309,
+            "recall": 0.7928802588996764
+          },
+          "2-2.5s": {
+            "found": 205,
+            "total": 345,
+            "recall": 0.5942028985507246
+          },
+          "2.5-3s": {
+            "found": 103,
+            "total": 298,
+            "recall": 0.34563758389261745
+          }
+        },
+        "ap_by_lead_1s": {
+          "0-1s": 0.8852940889420802,
+          "1-2s": 0.8508136347933692,
+          "2-3s": 0.4738027086186044
+        },
+        "ap_by_reference_type": {
+          "waymo_sdc": 0.8657611116667793,
+          "other_vehicle": 0.7996965126282112
+        }
+      },
+      "seconds_per_fold": [
+        1.0628215830074623,
+        1.076145082945004,
+        1.0638580420054495,
+        1.0882300840457901,
+        1.0637661670334637
+      ],
+      "at_a0_precision": {
+        "threshold": 0.5528683066368103,
+        "precision": 0.8642186165670367,
+        "recall": 0.6384858044164038,
+        "true_positive": 1012,
+        "false_positive": 159,
+        "early_2_3s_found": 234,
+        "early_2_3s_total": 643,
+        "recall_by_lead_half": {
+          "0-0.5s": {
+            "found": 81,
+            "total": 99,
+            "recall": 0.8181818181818182
+          },
+          "0.5-1s": {
+            "found": 218,
+            "total": 237,
+            "recall": 0.919831223628692
+          },
+          "1-1.5s": {
+            "found": 257,
+            "total": 296,
+            "recall": 0.8682432432432432
+          },
+          "1.5-2s": {
+            "found": 222,
+            "total": 309,
+            "recall": 0.7184466019417476
+          },
+          "2-2.5s": {
+            "found": 161,
+            "total": 345,
+            "recall": 0.4666666666666667
+          },
+          "2.5-3s": {
+            "found": 73,
+            "total": 298,
+            "recall": 0.24496644295302014
+          }
+        }
+      },
+      "run_folder": "runs/selected_76/A1/dce35012673cdb85"
+    },
+    "A2": {
+      "model": "xgboost",
+      "balanced": true,
+      "params": {
+        "objective": "binary:logistic",
+        "base_score": null,
+        "booster": null,
+        "callbacks": null,
+        "colsample_bylevel": null,
+        "colsample_bynode": null,
+        "colsample_bytree": null,
+        "device": "cpu",
+        "early_stopping_rounds": null,
+        "enable_categorical": true,
+        "eval_metric": null,
+        "feature_types": null,
+        "feature_weights": null,
+        "gamma": null,
+        "grow_policy": "lossguide",
+        "importance_type": null,
+        "interaction_constraints": null,
+        "learning_rate": 0.07,
+        "max_bin": null,
+        "max_cat_threshold": null,
+        "max_cat_to_onehot": null,
+        "max_delta_step": null,
+        "max_depth": 0,
+        "max_leaves": 15,
+        "min_child_weight": null,
+        "missing": NaN,
+        "monotone_constraints": null,
+        "multi_strategy": null,
+        "n_estimators": 200,
+        "n_jobs": 4,
+        "num_parallel_tree": null,
+        "random_state": 1729,
+        "reg_alpha": null,
+        "reg_lambda": 1.0,
+        "sampling_method": null,
+        "scale_pos_weight": 1.0,
+        "subsample": null,
+        "tree_method": "hist",
+        "validate_parameters": null,
+        "verbosity": null
+      },
+      "metrics": {
+        "average_precision": 0.8228078059989486,
+        "positive_rate": 0.013489132099879151,
+        "roc_auc": 0.9894029364914072,
+        "threshold": 0.9520944356918335,
+        "precision": 0.8608903020667726,
+        "recall": 0.6832807570977918,
+        "f1": 0.7618712627506156,
+        "true_negative": 115742,
+        "false_positive": 175,
+        "false_negative": 502,
+        "true_positive": 1083,
+        "fold_ap": [
+          0.8464120375766232,
+          0.7979680520556155,
+          0.7918927918221281,
+          0.8547680602017095,
+          0.8247210915077814
+        ],
+        "recall_by_lead_1s": {
+          "0-1s": {
+            "found": 305,
+            "total": 336,
+            "recall": 0.9077380952380952
+          },
+          "1-2s": {
+            "found": 510,
+            "total": 605,
+            "recall": 0.8429752066115702
+          },
+          "2-3s": {
+            "found": 268,
+            "total": 643,
+            "recall": 0.416796267496112
+          }
+        },
+        "recall_by_lead_half": {
+          "0-0.5s": {
+            "found": 85,
+            "total": 99,
+            "recall": 0.8585858585858586
+          },
+          "0.5-1s": {
+            "found": 220,
+            "total": 237,
+            "recall": 0.9282700421940928
+          },
+          "1-1.5s": {
+            "found": 270,
+            "total": 296,
+            "recall": 0.9121621621621622
+          },
+          "1.5-2s": {
+            "found": 240,
+            "total": 309,
+            "recall": 0.7766990291262136
+          },
+          "2-2.5s": {
+            "found": 182,
+            "total": 345,
+            "recall": 0.527536231884058
+          },
+          "2.5-3s": {
+            "found": 86,
+            "total": 298,
+            "recall": 0.28859060402684567
+          }
+        },
+        "ap_by_lead_1s": {
+          "0-1s": 0.8937017278930767,
+          "1-2s": 0.8544590533411942,
+          "2-3s": 0.49453998528549337
+        },
+        "ap_by_reference_type": {
+          "waymo_sdc": 0.8695194157300262,
+          "other_vehicle": 0.8074911219583403
+        }
+      },
+      "seconds_per_fold": [
+        1.125334250042215,
+        1.1593597079627216,
+        1.133998000063002,
+        1.14254216698464,
+        1.129175291978754
+      ],
+      "at_a0_precision": {
+        "threshold": 0.9534144997596741,
+        "precision": 0.8645833333333334,
+        "recall": 0.6807570977917982,
+        "true_positive": 1079,
+        "false_positive": 169,
+        "early_2_3s_found": 267,
+        "early_2_3s_total": 643,
+        "recall_by_lead_half": {
+          "0-0.5s": {
+            "found": 84,
+            "total": 99,
+            "recall": 0.8484848484848485
+          },
+          "0.5-1s": {
+            "found": 220,
+            "total": 237,
+            "recall": 0.9282700421940928
+          },
+          "1-1.5s": {
+            "found": 269,
+            "total": 296,
+            "recall": 0.9087837837837838
+          },
+          "1.5-2s": {
+            "found": 239,
+            "total": 309,
+            "recall": 0.7734627831715211
+          },
+          "2-2.5s": {
+            "found": 181,
+            "total": 345,
+            "recall": 0.5246376811594203
+          },
+          "2.5-3s": {
+            "found": 86,
+            "total": 298,
+            "recall": 0.28859060402684567
+          }
+        }
+      },
+      "run_folder": "runs/selected_76/A2/d61c96dc6a66bfc6"
+    },
+    "A3": {
+      "model": "lightgbm",
+      "balanced": false,
+      "params": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 1.0,
+        "importance_type": "split",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 60,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 200,
+        "n_jobs": 4,
+        "num_leaves": 15,
+        "objective": null,
+        "random_state": 1729,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "device_type": "cpu",
+        "verbosity": -1,
+        "scale_pos_weight": 1.0
+      },
+      "metrics": {
+        "average_precision": 0.8173464397359601,
+        "positive_rate": 0.013489132099879151,
+        "roc_auc": 0.9898088072317816,
+        "threshold": 0.2944196176567508,
+        "precision": 0.7927247769389156,
+        "recall": 0.7287066246056783,
+        "f1": 0.7593688362919132,
+        "true_negative": 115615,
+        "false_positive": 302,
+        "false_negative": 430,
+        "true_positive": 1155,
+        "fold_ap": [
+          0.8401891103141118,
+          0.795329820600527,
+          0.7844186654956581,
+          0.8444458416380404,
+          0.8238233407188287
+        ],
+        "recall_by_lead_1s": {
+          "0-1s": {
+            "found": 305,
+            "total": 336,
+            "recall": 0.9077380952380952
+          },
+          "1-2s": {
+            "found": 527,
+            "total": 605,
+            "recall": 0.8710743801652893
+          },
+          "2-3s": {
+            "found": 323,
+            "total": 643,
+            "recall": 0.5023328149300156
+          }
+        },
+        "recall_by_lead_half": {
+          "0-0.5s": {
+            "found": 84,
+            "total": 99,
+            "recall": 0.8484848484848485
+          },
+          "0.5-1s": {
+            "found": 221,
+            "total": 237,
+            "recall": 0.9324894514767933
+          },
+          "1-1.5s": {
+            "found": 274,
+            "total": 296,
+            "recall": 0.9256756756756757
+          },
+          "1.5-2s": {
+            "found": 253,
+            "total": 309,
+            "recall": 0.8187702265372169
+          },
+          "2-2.5s": {
+            "found": 214,
+            "total": 345,
+            "recall": 0.6202898550724638
+          },
+          "2.5-3s": {
+            "found": 109,
+            "total": 298,
+            "recall": 0.36577181208053694
+          }
+        },
+        "ap_by_lead_1s": {
+          "0-1s": 0.8780613290689031,
+          "1-2s": 0.8483598322326453,
+          "2-3s": 0.48343868714910315
+        },
+        "ap_by_reference_type": {
+          "waymo_sdc": 0.8671837943607293,
+          "other_vehicle": 0.8007807513862853
+        }
+      },
+      "seconds_per_fold": [
+        0.9649635420646518,
+        0.9306694589322433,
+        0.9154524580808356,
+        0.9198888329556212,
+        0.9185544999781996
+      ],
+      "at_a0_precision": {
+        "threshold": 0.5075915991502127,
+        "precision": 0.8642384105960265,
+        "recall": 0.6586750788643533,
+        "true_positive": 1044,
+        "false_positive": 164,
+        "early_2_3s_found": 253,
+        "early_2_3s_total": 643,
+        "recall_by_lead_half": {
+          "0-0.5s": {
+            "found": 84,
+            "total": 99,
+            "recall": 0.8484848484848485
+          },
+          "0.5-1s": {
+            "found": 217,
+            "total": 237,
+            "recall": 0.9156118143459916
+          },
+          "1-1.5s": {
+            "found": 261,
+            "total": 296,
+            "recall": 0.8817567567567568
+          },
+          "1.5-2s": {
+            "found": 229,
+            "total": 309,
+            "recall": 0.7411003236245954
+          },
+          "2-2.5s": {
+            "found": 174,
+            "total": 345,
+            "recall": 0.5043478260869565
+          },
+          "2.5-3s": {
+            "found": 79,
+            "total": 298,
+            "recall": 0.2651006711409396
+          }
+        }
+      },
+      "run_folder": "runs/selected_76/A3/34731b9b0a0d72a3"
+    },
+    "A4": {
+      "model": "lightgbm",
+      "balanced": true,
+      "params": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 1.0,
+        "importance_type": "split",
+        "learning_rate": 0.07,
+        "max_depth": -1,
+        "min_child_samples": 60,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 200,
+        "n_jobs": 4,
+        "num_leaves": 15,
+        "objective": null,
+        "random_state": 1729,
+        "reg_alpha": 0.0,
+        "reg_lambda": 1.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "device_type": "cpu",
+        "verbosity": -1,
+        "scale_pos_weight": 1.0
+      },
+      "metrics": {
+        "average_precision": 0.8123149850036865,
+        "positive_rate": 0.013489132099879151,
+        "roc_auc": 0.9882076670272802,
+        "threshold": 0.9384624761231849,
+        "precision": 0.8317054845980466,
+        "recall": 0.6984227129337539,
+        "f1": 0.7592592592592593,
+        "true_negative": 115693,
+        "false_positive": 224,
+        "false_negative": 478,
+        "true_positive": 1107,
+        "fold_ap": [
+          0.8351327737404086,
+          0.783048450535274,
+          0.7894311562728559,
+          0.84281589885346,
+          0.8101229083046285
+        ],
+        "recall_by_lead_1s": {
+          "0-1s": {
+            "found": 305,
+            "total": 336,
+            "recall": 0.9077380952380952
+          },
+          "1-2s": {
+            "found": 510,
+            "total": 605,
+            "recall": 0.8429752066115702
+          },
+          "2-3s": {
+            "found": 292,
+            "total": 643,
+            "recall": 0.45412130637636083
+          }
+        },
+        "recall_by_lead_half": {
+          "0-0.5s": {
+            "found": 84,
+            "total": 99,
+            "recall": 0.8484848484848485
+          },
+          "0.5-1s": {
+            "found": 221,
+            "total": 237,
+            "recall": 0.9324894514767933
+          },
+          "1-1.5s": {
+            "found": 266,
+            "total": 296,
+            "recall": 0.8986486486486487
+          },
+          "1.5-2s": {
+            "found": 244,
+            "total": 309,
+            "recall": 0.7896440129449838
+          },
+          "2-2.5s": {
+            "found": 193,
+            "total": 345,
+            "recall": 0.5594202898550724
+          },
+          "2.5-3s": {
+            "found": 99,
+            "total": 298,
+            "recall": 0.33221476510067116
+          }
+        },
+        "ap_by_lead_1s": {
+          "0-1s": 0.894766329031476,
+          "1-2s": 0.84542690774979,
+          "2-3s": 0.48602641396897023
+        },
+        "ap_by_reference_type": {
+          "waymo_sdc": 0.8639715768173837,
+          "other_vehicle": 0.7953841963489308
+        }
+      },
+      "seconds_per_fold": [
+        0.9823547920677811,
+        0.9778417079942301,
+        0.9597807090030983,
+        0.9683684170013294,
+        0.9641798749798909
+      ],
+      "at_a0_precision": {
+        "threshold": 0.9576366601175313,
+        "precision": 0.8647540983606558,
+        "recall": 0.6656151419558359,
+        "true_positive": 1055,
+        "false_positive": 165,
+        "early_2_3s_found": 261,
+        "early_2_3s_total": 643,
+        "recall_by_lead_half": {
+          "0-0.5s": {
+            "found": 83,
+            "total": 99,
+            "recall": 0.8383838383838383
+          },
+          "0.5-1s": {
+            "found": 218,
+            "total": 237,
+            "recall": 0.919831223628692
+          },
+          "1-1.5s": {
+            "found": 260,
+            "total": 296,
+            "recall": 0.8783783783783784
+          },
+          "1.5-2s": {
+            "found": 233,
+            "total": 309,
+            "recall": 0.7540453074433657
+          },
+          "2-2.5s": {
+            "found": 177,
+            "total": 345,
+            "recall": 0.5130434782608696
+          },
+          "2.5-3s": {
+            "found": 84,
+            "total": 298,
+            "recall": 0.28187919463087246
+          }
+        }
+      },
+      "run_folder": "runs/selected_76/A4/e28614ab49c397b6"
+    }
+  },
+  "target_precision": 0.8640316205533597,
+  "comparisons": {
+    "A1 vs A0": {
+      "delta_ap": -0.009547931206555837,
+      "fold_delta": [
+        -0.009869673022494307,
+        0.00403076594581353,
+        -0.014526897266848304,
+        -0.015020109301435158,
+        -0.009203477260167792
+      ],
+      "fold_wins": 1,
+      "bootstrap": {
+        "mean": -0.00949397150550717,
+        "ci95": [
+          -0.015099112720751855,
+          -0.003937448483906347
+        ],
+        "repeats": 1000,
+        "seed": 1729
+      },
+      "verdict": "나빠짐"
+    },
+    "A2 vs A0": {
+      "delta_ap": -0.0027483101023417777,
+      "fold_delta": [
+        -0.007939815640221504,
+        0.000865627770452404,
+        -0.004807442627701719,
+        -0.0006150617225265664,
+        0.000880596412483281
+      ],
+      "fold_wins": 2,
+      "bootstrap": {
+        "mean": -0.002652820798389497,
+        "ci95": [
+          -0.00582417986561603,
+          0.0004798836112843675
+        ],
+        "repeats": 1000,
+        "seed": 1729
+      },
+      "verdict": "개선 확인 안 됨"
+    },
+    "A3 vs A0": {
+      "delta_ap": -0.00820967636533032,
+      "fold_delta": [
+        -0.014162742902732894,
+        -0.0017726036846360538,
+        -0.012281568954171762,
+        -0.010937280286195672,
+        -1.715437646943041e-05
+      ],
+      "fold_wins": 0,
+      "bootstrap": {
+        "mean": -0.008164754680119263,
+        "ci95": [
+          -0.014835578938905483,
+          -0.001813398590408234
+        ],
+        "repeats": 1000,
+        "seed": 1729
+      },
+      "verdict": "나빠짐"
+    },
+    "A4 vs A0": {
+      "delta_ap": -0.013241131097603942,
+      "fold_delta": [
+        -0.019219079476436085,
+        -0.014053973749889037,
+        -0.007269078176973975,
+        -0.012567223070776068,
+        -0.01371758679066959
+      ],
+      "fold_wins": 0,
+      "bootstrap": {
+        "mean": -0.013097857909290763,
+        "ci95": [
+          -0.018688225453705045,
+          -0.008094160005859483
+        ],
+        "repeats": 1000,
+        "seed": 1729
+      },
+      "verdict": "나빠짐"
+    },
+    "A2 vs A1": {
+      "delta_ap": 0.00679962110421406,
+      "fold_delta": [
+        0.0019298573822728038,
+        -0.0031651381753611263,
+        0.009719454639146585,
+        0.014405047578908592,
+        0.010084073672651073
+      ],
+      "fold_wins": 4,
+      "bootstrap": {
+        "mean": 0.006841150707117673,
+        "ci95": [
+          0.0006597106326451664,
+          0.012380987450557818
+        ],
+        "repeats": 1000,
+        "seed": 1729
+      },
+      "verdict": "개선"
+    },
+    "A4 vs A3": {
+      "delta_ap": -0.005031454732273621,
+      "fold_delta": [
+        -0.005056336573703191,
+        -0.012281370065252983,
+        0.005012490777197787,
+        -0.001629942784580396,
+        -0.013700432414200159
+      ],
+      "fold_wins": 1,
+      "bootstrap": {
+        "mean": -0.004933103229171502,
+        "ci95": [
+          -0.011986637564917838,
+          0.0029815517758267933
+        ],
+        "repeats": 1000,
+        "seed": 1729
+      },
+      "verdict": "개선 확인 안 됨"
+    }
+  },
+  "notes": "F1·precision·recall은 교차검증 예측에서 고른 임계값 기준이라 실제보다 약간 높다."
+}

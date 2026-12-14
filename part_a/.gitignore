@@ -1,0 +1,9 @@
+# fold별 예측 캐시와 가상환경
+runs/
+*.npz
+.venv/
+.ipynb_checkpoints/
+
+# 팀 저장소 밖에서 쓸 때 두는 참고용 폴더
+Waymo_cut_in_Prediction/
+waymo_dataset/

@@ -1,0 +1,10 @@
+{
+  "model": "E_boost3",
+  "feature_set": "selected_76",
+  "threshold": 0.035808221906200866,
+  "validation_ap": 0.8847137975515146,
+  "validation_comparisons": 4,
+  "how_to_build": "S_hgb·S_xgboost·S_lightgbm(results/stage5_search.json의 chosen 설정·반복 수)을 각각 train 전체로 학습한다. S_xgboost의 양성 가중치는 train 음성/양성 비, S_hgb는 class_weight='balanced'. 예측 때 S_hgb·S_xgboost 확률은 logit에서 log(train 음성/양성 비)를 빼서 되돌리고, 세 logit을 평균해 sigmoid한다 (notebooks/source/extras.py의 ens3).",
+  "train_negative_positive_ratio": 73.13375394321767,
+  "decided": "2026-11-28"
+}

@@ -105,6 +105,7 @@ scripts/
   build_notebooks.py    notebooks/source/*.py → .ipynb
   check_notebook_locally.py  raw_samples로 데이터셋 노트북을 로컬에서 끝까지 실행
 results/, figures/      스크립트 결과
+part_a/                 Part A 전통 ML 실험: 코드·노트북·결과·그림·기록을 한 폴더에 둔다 (아래 Part A · Tabular boosting)
 ```
 
 ## 실행
@@ -150,6 +151,26 @@ uv run --python 3.12 scripts/train_baseline.py
 ## 데이터 공유
 
 `data/`의 파일은 Waymo Dataset License(비상업적 이용)를 따른다. Waymo 이용 약관에 동의하고 등록한 팀원과만 공유한다.
+
+### Part A · Tabular boosting
+
+선택 76개 feature와 baseline과 같은 주행 구간 5-fold에서 XGBoost·LightGBM을 HistGradientBoosting과 비교하고, 라이브러리별 hyperparameter를 탐색한 뒤 Validation에서 최종 모델을 정했다. **최종 모델은 탐색한 세 부스팅 모델의 logit 평균(E_boost3)이며 Validation AP는 0.885다(같은 설정의 baseline 0.861).** Test는 평가하지 않았다. 코드, 실행한 노트북, 결과, 그림, 실험 계획과 기록은 모두 [part_a/](part_a/README.md)에 있다. 원본은 [sbinml/waymo-cutin](https://github.com/sbinml/waymo-cutin)이다.
+
+| 모델 (선택 76개) | Train 5-fold AP | Validation AP |
+|---|---:|---:|
+| HGB, 클래스 가중치 (baseline 설정) | 0.826 | 0.861 |
+| 탐색한 LightGBM | 0.840 | 0.881 |
+| 탐색한 세 부스팅 모델의 logit 평균 | 0.844 | 0.885 |
+
+결과는 사람 검토를 반영한 구축본(train 117,502건 · 양성 1,585건)에서 만들었다. `part_a/`에서 실행한다.
+
+~~~sh
+cd part_a
+uv venv --python 3.12
+uv pip install -r requirements.txt
+uv run jupyter lab                   # notebooks/ 의 노트북을 cpu_baselines → tuning → report → validation → extras 순서로 실행
+uv run python report_figures.py      # 결과 JSON에서 보고서용 그림을 다시 그린다
+~~~
 
 ### Part D · 과거 1초 BEV
 

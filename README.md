@@ -167,7 +167,7 @@ uv run --python 3.12 scripts/check_bev_sequence.py data/bev_sequences/train_0000
 
 ### Part D · BEV 학습과 기록
 
-**최종 모델은 20 cm · 11프레임 ResNet + 상대 차량 crop + 독립 시간 출력이다.** [설계와 결과](results/bev/README.md)에서 비교표, 평가 기준과 한계를 확인할 수 있다. Windows와 Mac에서 동일한 저장소의 main을 기준으로 한다. 인자 없이 실행하면 비교용 CNN이 선택되므로 아래 명령을 사용한다.
+**Validation 비교로 선택한 모델은 20 cm · 11프레임 ResNet + 상대 차량 crop + 독립 시간 출력에 현재 속도 평면, 전역 평균 풀링, 폭 64를 더한 결합 모델이다.** 기존 모델(속도 평면 없음, 평균+최대 풀링, 폭 48)의 결과도 함께 보관한다. [설계와 결과](results/bev/README.md)에서 비교표, 평가 기준과 한계를 확인할 수 있다. Windows와 Mac에서 동일한 저장소의 main을 기준으로 한다. 인자 없이 실행하면 비교용 CNN이 선택되므로 아래 명령을 사용한다.
 
 실측 환경은 Windows 11, Python 3.13.11, RTX 5070, CUDA 13.0, PyTorch 2.9.1+cu130, NumPy 2.5.5, scikit-learn 1.9.1, Matplotlib 3.10.9이다. 저장소 루트에서 실행한다. 데이터는 data/bev_sequences에 둔다. 새 출력 경로를 사용하며 기존 결과가 있으면 중단한다.
 
@@ -194,4 +194,4 @@ python scripts/bev/combine_tree.py
 
 compare_cv.py는 기준 실행 cv-20cm-11f-resnet-crop과 표본, fold, 라벨이 같은지 확인한 뒤 fold별 AP 차이와 주행 구간 단위 bootstrap 구간을 출력한다. combine_tree.py는 기준 실행의 fold별 가중치(best.pt)가 필요하다. 중단된 실행은 resume_cv.py로 끝난 fold를 유지한 채 재개한다.
 
-최종 학습을 재현할 때만 위 학습 명령에서 --fold 0을 --final로, 출력 폴더명을 reproduce-final로 변경한다. 이 명령은 Validation 12개 샤드까지 평가한다. 단순히 결과를 확인할 때에는 저장된 요약표를 사용한다. Test 평가는 포함하지 않는다. Mac에서는 결과 파일을 그대로 열 수 있다. CUDA 실행 수치의 재현은 위 환경을 기준으로 한다.
+결합 모델의 최종 학습은 python scripts/bev/train_combo.py OPTS --width 64 --final --out data/training_runs/reproduce-final로 재현한다. 결정 임계값은 Train monitor 구간에서 정한다. 기존 모델의 최종 학습은 위 train.py 명령에서 --fold 0을 --final로 바꾼다. 이 명령은 Validation 12개 샤드까지 평가한다. 단순히 결과를 확인할 때에는 저장된 요약표를 사용한다. Test 평가는 포함하지 않는다. Mac에서는 결과 파일을 그대로 열 수 있다. CUDA 실행 수치의 재현은 위 환경을 기준으로 한다.

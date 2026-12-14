@@ -1,4 +1,4 @@
-"""Read only the verified Train prefix of the team's combined feature archive."""
+"""Read only the Train or Validation rows of the team's combined feature archive (never the Test rows)."""
 from pathlib import Path
 from zipfile import ZipFile
 import numpy as np
@@ -19,14 +19,18 @@ def prefix(archive, name, n):
         return np.frombuffer(buf, dtype=dtype, count=count).reshape(n, *shape[1:])
 
 
-def aligned(train_ids, field, directory=Path("data/dataset")):
-    n = len(train_ids)
-    if n != 117502 or len(set(train_ids)) != n:
-        raise ValueError("Expected the complete unique Train manifest")
+# inputs.npz stores Train rows first, then Validation, then Test. Only the leading rows are read.
+SPLITS = {"train": (0, 117502), "validation": (117502, 29274)}
+
+
+def aligned(ids, field, split="train", directory=Path("data/dataset")):
+    start, n = SPLITS[split]
+    if len(ids) != n or len(set(ids)) != n:
+        raise ValueError(f"Expected the complete unique {split} manifest")
     with ZipFile(directory / "inputs.npz") as z:
-        ids = prefix(z, "sample_id", n)
-        index = {str(k): i for i, k in enumerate(ids)}
-        if set(train_ids) != index.keys():
-            raise ValueError("Train prefix ID mismatch, refusing to load features")
-        values = prefix(z, field, n)
-        return values[[index[k] for k in train_ids]]
+        stored = prefix(z, "sample_id", start + n)[start:]
+        index = {str(k): i for i, k in enumerate(stored)}
+        if set(ids) != index.keys():
+            raise ValueError(f"{split} rows of inputs.npz do not match the BEV manifest, refusing to load features")
+        values = prefix(z, field, start + n)[start:]
+        return values[[index[k] for k in ids]]

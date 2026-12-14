@@ -1,5 +1,6 @@
 """Experiment 2: pass raw current velocities through workers, scale in the main process."""
 import hashlib
+from sklearn.model_selection import StratifiedGroupKFold
 from pathlib import Path
 import sys
 import torch
@@ -7,17 +8,20 @@ import train
 from train_inputs import aligned
 
 original_run = train.run_fold
+original_final = train.run_final
 original_save = train.save_json
+SHARDS = {"train": 40, "validation": 12}
 
 
 class Motion(train.Sequences):
     def __init__(self, directory, count, resolution, frames, channels, mirror=False, **kwargs):
-        if (resolution, frames, channels, mirror, count) != ("20cm", 11, "all", False, 40):
-            raise ValueError("Requires full Train, 20cm, 11 frames, all, unmirrored")
+        split = kwargs.get("expected_split", "train")
+        if (resolution, frames, channels, mirror, count) != ("20cm", 11, "all", False, SHARDS[split]):
+            raise ValueError("Requires all Train or Validation shards, 20cm, 11 frames, all, unmirrored")
         if not kwargs.get("target_crop") or kwargs.get("mask_others"):
             raise ValueError("Expected target crop with all vehicles")
         super().__init__(directory, count, resolution, frames, channels, mirror, **kwargs)
-        seq = aligned([r["sample_id"] for r in self.rows], "X_sequence")
+        seq = aligned([r["sample_id"] for r in self.rows], "X_sequence", split)
         self.v = torch.from_numpy(seq[:, -1, :, 2:4].copy()).reshape(-1, 4)
         if not torch.isfinite(self.v).all():
             raise ValueError("Nonfinite velocity")
@@ -39,9 +43,10 @@ def scale(v, fit):
     return values.mean(0), values.std(0, correction=0).clamp_min(1e-6)
 
 
-def run(args, data, loader, fold, fit, monitor, outer, device):
+def use_scaler(args, data, fit, name):
+    """Standardize with fit-partition statistics only and route every forward pass through the velocity planes."""
     mean, std = scale(data.v, fit)
-    original_save(args.out / f"scaler-{fold}.json",
+    original_save(args.out / f"scaler-{name}.json",
                   dict(fit_n=len(fit), mean=mean.tolist(), std=std.tolist()))
 
     def forward(model, images, target):
@@ -52,7 +57,18 @@ def run(args, data, loader, fold, fit, monitor, outer, device):
         return model(view(full), view(crop))
 
     train.forward_batch = forward
+
+
+def run(args, data, loader, fold, fit, monitor, outer, device):
+    use_scaler(args, data, fit, fold)
     return original_run(args, data, loader, fold, fit, monitor, outer, device)
+
+
+def run_final(args, data, loader, device):
+    # Same split as train.run_final, so the scaler sees exactly its fit partition.
+    fit, _ = next(StratifiedGroupKFold(5, shuffle=True, random_state=args.seed).split(data.y, data.y, data.groups))
+    use_scaler(args, data, fit, "final")
+    return original_final(args, data, loader, device)
 
 
 def save(path, obj):

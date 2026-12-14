@@ -1,0 +1,115 @@
+{
+  "mode": "final_validation",
+  "best_epoch": 39,
+  "end_epoch": 47,
+  "monitor": "ap",
+  "best_monitor_value": 0.7086804874265827,
+  "best_monitor_ap": 0.7086804874265827,
+  "prior_shift_logit": -2.9067673501137543,
+  "threshold": 0.30487456917762756,
+  "threshold_source": "train_monitor",
+  "stop_reason": "patience",
+  "fit_n": 93999,
+  "monitor_n": 23503,
+  "val_n": 29274,
+  "val_positives": 402,
+  "metrics": {
+    "average_precision": 0.7331580835177145,
+    "positive_rate": 0.013732322197171552,
+    "roc_auc": 0.9734624708268026,
+    "threshold": 0.30487456917762756,
+    "precision": 0.7940199335548173,
+    "recall": 0.5945273631840796,
+    "f1": 0.6799431009957326,
+    "true_negative": 28810,
+    "false_positive": 62,
+    "false_negative": 163,
+    "true_positive": 239,
+    "bce": 0.04123963043093681,
+    "f1_95pct_by_segment": [
+      0.6377706813310529,
+      0.7190161326044132
+    ]
+  },
+  "recall_by_lead_time": {
+    "0-1s": {
+      "found": 94,
+      "total": 118,
+      "recall": 0.7966101694915254
+    },
+    "1-2s": {
+      "found": 93,
+      "total": 131,
+      "recall": 0.7099236641221374
+    },
+    "2-3s": {
+      "found": 52,
+      "total": 153,
+      "recall": 0.33986928104575165
+    }
+  },
+  "ap_by_reference_type": {
+    "waymo_sdc": {
+      "average_precision": 0.8546652776295243,
+      "n": 2569,
+      "positives": 91,
+      "positive_rate": 0.035422343324250684
+    },
+    "other_vehicle": {
+      "average_precision": 0.6989115439717546,
+      "n": 26705,
+      "positives": 311,
+      "positive_rate": 0.01164575922111964
+    }
+  },
+  "validation_manifests_sha256": {
+    "validation_00900.zip": "2a33811cb6b01e6adb1ffee6a76d73a706d20305a4a2f2ded86616ea3bda8537",
+    "validation_00901.zip": "62b8c9fd923d2cd1b3f22505b54d590b3b3a481375d0cb7f100dd171c0b0799c",
+    "validation_00902.zip": "024654240cef4a13033bf702159ddfce7c0d0bddd6650b6397e364fd3dd56365",
+    "validation_00903.zip": "7f7ad8c371867a0c5655512765cdfe364d2d36f1a2747ff7169d2165750ea9d4",
+    "validation_00904.zip": "7ceaa5b1e10c7c6006ebd7bf59a175cdd552e810062f545650b1f0dc86e5752e",
+    "validation_00905.zip": "4bcb75b3af82326b9bc1b588f9b13d921dd2a9de78fbd6e1deded95441004926",
+    "validation_00906.zip": "d97c3cfb7b828dd48fa54a9adb4011751ecd26857f82b92de71d3da3983e6f15",
+    "validation_00907.zip": "29ac94840b3c66372629714089b4a285dda124a43a16831706f903a0fba7b8a1",
+    "validation_00908.zip": "fda9b43e1f3ab5b0e0ab36149f11fadf16bff903baa8d529d2ebbb990a49671d",
+    "validation_00909.zip": "67dced5c14e059f8378ae5921753f728f0980755ad751a135aa3a441d765cd6f",
+    "validation_00910.zip": "fac1e1dc25535f14268065bfb6104ba5397dc4faa862dbcdb91d881830c9fa35",
+    "validation_00911.zip": "47766f415b24e4eb37a4cb9a73b7ce5f96928c754b22457e6890449d0f9bcd56"
+  },
+  "monitor_time_mae": {
+    "overall": 0.5570441484451294,
+    "n": 318,
+    "by_lead_time": {
+      "0-1s": {
+        "mae": 0.9324188232421875,
+        "n": 72
+      },
+      "1-2s": {
+        "mae": 0.42852774262428284,
+        "n": 114
+      },
+      "2-3s": {
+        "mae": 0.4632859230041504,
+        "n": 132
+      }
+    }
+  },
+  "time_mae": {
+    "overall": 0.583400547504425,
+    "n": 402,
+    "by_lead_time": {
+      "0-1s": {
+        "mae": 0.9078475832939148,
+        "n": 118
+      },
+      "1-2s": {
+        "mae": 0.45754265785217285,
+        "n": 131
+      },
+      "2-3s": {
+        "mae": 0.44093406200408936,
+        "n": 153
+      }
+    }
+  }
+}

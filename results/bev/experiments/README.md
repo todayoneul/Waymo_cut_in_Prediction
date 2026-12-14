@@ -28,6 +28,8 @@
 - 4번 폭 64 실행의 fold 5가 12 epoch에서 Windows 업데이트의 예약 재시작(2026-12-14 06:40, MoUsoCoreWorker)으로 멈췄다. fold 1~4와 폭 32 실행은 끝난 상태였다. 같은 방식으로 fold 5만 다시 학습했고 중단 기록은 interrupted-5-epoch12로 남겼다. 장시간 학습 전에는 Windows 업데이트의 재시작 예정 여부를 확인한다.
 - 재부팅 직후 다시 시작한 폭 64 fold 5가 9 epoch에서 다시 Windows 오류 1455로 멈췄다. 재부팅으로 시스템 관리 페이지 파일이 33 GB에서 21 GB로 줄었고, 부팅 이후 페이지 파일 최대 사용량이 10 GB였다. Windows의 DataLoader 작업자는 각자 PyTorch를 다시 불러오므로 작업자 8개의 가상 메모리 사용이 한도에 닿은 것으로 본다. 재개하는 fold는 작업자 4개로 학습하고 run 폴더의 resume.json에 기록한다. 작업자는 표본을 읽고 풀기만 하며 표본 순서는 주 프로세스의 seed로 정해지므로 학습 내용은 바뀌지 않는다. 5번의 BEV 점수 재계산도 작업자 4개를 쓴다.
 - 5번 첫 실행(커밋 d442013)은 fold마다 겹치는 monitor 구간의 BEV 점수를 한 배열에 저장해, 뒤 fold 모델의 점수가 앞 fold 점수를 덮어썼다. fold 1~4의 결합 가중치와 BEV 임계값이 해당 fold 모델이 아닌, 그 표본을 학습에 쓴 다른 fold 모델의 점수로 정해졌다. 외부 평가 구간의 점수와 라벨은 영향을 받지 않았다. BEV 단독 F1이 기준 실행 기록(TP 783, FP 590)과 달라서 발견했다. monitor 점수를 fold별로 따로 두고, 다시 계산한 monitor AP가 학습 당시 best_monitor_ap와 0.0001 이내인지 검사하도록 고쳐 재실행했다. 재실행 후 BEV 단독 지표가 기준 기록과 일치한다. fold마다 겹칠 수 있는 구간의 예측은 fold별 배열로 저장한다.
+- 기존 train.py의 --final은 Validation 안에서 F1이 가장 높은 임계값을 골라 그 F1을 보고했다. 임계값을 Train monitor 구간에서 정하도록 고치고 summary.json에 threshold_source를 남긴다. 이 수정으로 train.py 해시가 바뀌었으므로, 이전 실행의 script_sha256은 이전 커밋의 train.py와 대응한다. 기존 최종 모델의 F1은 rethreshold_final.py로 저장된 가중치와 Validation 점수를 그대로 두고 임계값만 바꿔 다시 계산하였다.
+- 결합 모델의 Validation 평가를 위해 train_inputs.py가 inputs.npz의 Validation 행(Train 117,502행 뒤의 29,274행)도 읽도록 확장했다. Test 행은 읽지 않는다. BEV Validation 매니페스트의 표본 ID 집합과 일치할 때만 사용한다.
 
 ## 결과
 

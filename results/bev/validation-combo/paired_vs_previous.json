@@ -1,0 +1,11 @@
+{
+  "n": 29274,
+  "positives": 402,
+  "old_ap": 0.6507392260089218,
+  "new_ap": 0.7331580835177145,
+  "ap_diff_ci95": [
+    0.05162953902163756,
+    0.11612465028324565
+  ],
+  "note": "same 29,274 Validation samples; segment-level paired bootstrap, 1,000 resamples, seed 1729"
+}

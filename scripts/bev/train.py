@@ -660,7 +660,8 @@ def run_final(args, data, loader, device):
 
     evaluate, validation_threshold = load_repo_metrics(args.repo)
     bootstrap_f1 = load_repo_bootstrap(args.repo)
-    threshold = validation_threshold(val_y, val_scores)
+    # The decision threshold comes from the Train monitor partition and is applied to Validation unchanged.
+    threshold = validation_threshold(y[monitor], mon_scores)
     metrics = evaluate(val_y, val_scores, threshold)
     metrics["bce"] = float(val_bce)
     metrics["f1_95pct_by_segment"] = bootstrap_f1(val_y, val_scores, threshold, val_data.groups)
@@ -699,6 +700,7 @@ def run_final(args, data, loader, device):
         best_monitor_ap=best_monitor_ap,
         prior_shift_logit=prior_shift,
         threshold=threshold,
+        threshold_source="train_monitor",
         stop_reason="patience" if args.patience and stale >= args.patience else "epoch_limit",
         fit_n=int(len(fit)),
         monitor_n=int(len(monitor)),

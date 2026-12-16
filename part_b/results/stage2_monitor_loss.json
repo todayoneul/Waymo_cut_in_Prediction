@@ -1,0 +1,43 @@
+{
+  "source": [
+    "20261215-152301-279039-monitor",
+    "20261215-152338-786400-monitor"
+  ],
+  "split": "Train fold 1 Monitor",
+  "scope": "Unweighted BCE on raw saved Monitor scores at best epoch, abs logit derivatives summed before averaging. No optimizer updates.",
+  "rows": [
+    {
+      "pos_weight": 1.0,
+      "positive_n": 318,
+      "negative_n": 23184,
+      "positive_bce": 1.1113110604775276,
+      "negative_bce": 0.006711582146941738,
+      "mean_bce": 0.02165765627293639,
+      "positive_bce_fraction": 0.6942989013288275,
+      "pos_abs_dloss_dlogit": 109.14161225414091,
+      "neg_abs_dloss_dlogit": 111.43841293847136
+    },
+    {
+      "pos_weight": 4.0,
+      "positive_n": 318,
+      "negative_n": 23184,
+      "positive_bce": 0.7284696291814238,
+      "negative_bce": 0.01809870788829734,
+      "mean_bce": 0.027710568707428232,
+      "positive_bce_fraction": 0.35570363987773873,
+      "pos_abs_dloss_dlogit": 75.17280590852258,
+      "neg_abs_dloss_dlogit": 280.8828393475276
+    },
+    {
+      "pos_weight": 16.0,
+      "positive_n": 318,
+      "negative_n": 23184,
+      "positive_bce": 0.5021893554253706,
+      "negative_bce": 0.03944561791166223,
+      "mean_bce": 0.045706893910698876,
+      "positive_bce_fraction": 0.14866477982615378,
+      "pos_abs_dloss_dlogit": 49.23714947943515,
+      "neg_abs_dloss_dlogit": 566.6798248286937
+    }
+  ]
+}

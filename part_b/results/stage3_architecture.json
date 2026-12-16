@@ -1,0 +1,1005 @@
+{
+  "split": "Train fold 1 Monitor",
+  "fp_cap": 56,
+  "precision_floor": 0.8041958041958042,
+  "rows": [
+    {
+      "model": "base",
+      "source": "20261215-152301-279039-monitor",
+      "hidden": 64,
+      "activation": "relu",
+      "parameters": 4993,
+      "fit_ap": 0.8803307375179439,
+      "best_epoch": 17,
+      "capped": {
+        "average_precision": 0.814234322294269,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9831646255713115,
+        "threshold": 0.34864866733551025,
+        "precision": 0.8041958041958042,
+        "recall": 0.7232704402515723,
+        "f1": 0.7615894039735099,
+        "true_negative": 23128,
+        "false_positive": 56,
+        "false_negative": 88,
+        "true_positive": 230,
+        "times": {
+          "0-1": [
+            56,
+            63
+          ],
+          "1-2": [
+            105,
+            124
+          ],
+          "2-3": [
+            69,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7979343298471657
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8713700826556265
+          }
+        },
+        "missing_lead": 0
+      },
+      "at_precision": {
+        "average_precision": 0.814234322294269,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9831646255713115,
+        "threshold": 0.34864866733551025,
+        "precision": 0.8041958041958042,
+        "recall": 0.7232704402515723,
+        "f1": 0.7615894039735099,
+        "true_negative": 23128,
+        "false_positive": 56,
+        "false_negative": 88,
+        "true_positive": 230,
+        "times": {
+          "0-1": [
+            56,
+            63
+          ],
+          "1-2": [
+            105,
+            124
+          ],
+          "2-3": [
+            69,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7979343298471657
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8713700826556265
+          }
+        },
+        "missing_lead": 0
+      }
+    },
+    {
+      "model": "h32",
+      "source": "20261215-152420-189208-monitor",
+      "hidden": 32,
+      "activation": "relu",
+      "parameters": 2497,
+      "fit_ap": 0.8986582419709229,
+      "best_epoch": 35,
+      "capped": {
+        "average_precision": 0.8193828198006802,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9825299707887896,
+        "threshold": 0.426984041929245,
+        "precision": 0.8041958041958042,
+        "recall": 0.7232704402515723,
+        "f1": 0.7615894039735099,
+        "true_negative": 23128,
+        "false_positive": 56,
+        "false_negative": 88,
+        "true_positive": 230,
+        "times": {
+          "0-1": [
+            58,
+            63
+          ],
+          "1-2": [
+            106,
+            124
+          ],
+          "2-3": [
+            66,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.8046104959732883
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8666035607914249
+          }
+        },
+        "missing_lead": 0
+      },
+      "at_precision": {
+        "average_precision": 0.8193828198006802,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9825299707887896,
+        "threshold": 0.4289805293083191,
+        "precision": 0.8098591549295775,
+        "recall": 0.7232704402515723,
+        "f1": 0.7641196013289037,
+        "true_negative": 23130,
+        "false_positive": 54,
+        "false_negative": 88,
+        "true_positive": 230,
+        "times": {
+          "0-1": [
+            58,
+            63
+          ],
+          "1-2": [
+            106,
+            124
+          ],
+          "2-3": [
+            66,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.8046104959732883
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8666035607914249
+          }
+        },
+        "missing_lead": 0
+      }
+    },
+    {
+      "model": "h128",
+      "source": "20261215-152420-189208-monitor",
+      "hidden": 128,
+      "activation": "relu",
+      "parameters": 9985,
+      "fit_ap": 0.8703847692952621,
+      "best_epoch": 11,
+      "capped": {
+        "average_precision": 0.8120687353880794,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9824125074330161,
+        "threshold": 0.38772502541542053,
+        "precision": 0.8055555555555556,
+        "recall": 0.7295597484276729,
+        "f1": 0.7656765676567657,
+        "true_negative": 23128,
+        "false_positive": 56,
+        "false_negative": 86,
+        "true_positive": 232,
+        "times": {
+          "0-1": [
+            55,
+            63
+          ],
+          "1-2": [
+            104,
+            124
+          ],
+          "2-3": [
+            73,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7921383160870444
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8751941568678843
+          }
+        },
+        "missing_lead": 0
+      },
+      "at_precision": {
+        "average_precision": 0.8120687353880794,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9824125074330161,
+        "threshold": 0.38772502541542053,
+        "precision": 0.8055555555555556,
+        "recall": 0.7295597484276729,
+        "f1": 0.7656765676567657,
+        "true_negative": 23128,
+        "false_positive": 56,
+        "false_negative": 86,
+        "true_positive": 232,
+        "times": {
+          "0-1": [
+            55,
+            63
+          ],
+          "1-2": [
+            104,
+            124
+          ],
+          "2-3": [
+            73,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7921383160870444
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8751941568678843
+          }
+        },
+        "missing_lead": 0
+      }
+    },
+    {
+      "model": "h256",
+      "source": "20261215-152420-189208-monitor",
+      "hidden": 256,
+      "activation": "relu",
+      "parameters": 19969,
+      "fit_ap": 0.896821440791901,
+      "best_epoch": 14,
+      "capped": {
+        "average_precision": 0.8133870397193356,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9801119347109912,
+        "threshold": 0.4630402624607086,
+        "precision": 0.8055555555555556,
+        "recall": 0.7295597484276729,
+        "f1": 0.7656765676567657,
+        "true_negative": 23128,
+        "false_positive": 56,
+        "false_negative": 86,
+        "true_positive": 232,
+        "times": {
+          "0-1": [
+            55,
+            63
+          ],
+          "1-2": [
+            106,
+            124
+          ],
+          "2-3": [
+            71,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7960127607261427
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8689310051123822
+          }
+        },
+        "missing_lead": 0
+      },
+      "at_precision": {
+        "average_precision": 0.8133870397193356,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9801119347109912,
+        "threshold": 0.4727255702018738,
+        "precision": 0.8140350877192982,
+        "recall": 0.7295597484276729,
+        "f1": 0.7694859038142621,
+        "true_negative": 23131,
+        "false_positive": 53,
+        "false_negative": 86,
+        "true_positive": 232,
+        "times": {
+          "0-1": [
+            55,
+            63
+          ],
+          "1-2": [
+            106,
+            124
+          ],
+          "2-3": [
+            71,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7960127607261427
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8689310051123822
+          }
+        },
+        "missing_lead": 0
+      }
+    },
+    {
+      "model": "d32",
+      "source": "20261215-152455-565023-monitor",
+      "hidden": [
+        32,
+        32
+      ],
+      "activation": "relu",
+      "parameters": 3553,
+      "fit_ap": 0.8713843987750313,
+      "best_epoch": 17,
+      "capped": {
+        "average_precision": 0.8140511941091475,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9813087452417848,
+        "threshold": 0.43414297699928284,
+        "precision": 0.8055555555555556,
+        "recall": 0.7295597484276729,
+        "f1": 0.7656765676567657,
+        "true_negative": 23128,
+        "false_positive": 56,
+        "false_negative": 86,
+        "true_positive": 232,
+        "times": {
+          "0-1": [
+            56,
+            63
+          ],
+          "1-2": [
+            103,
+            124
+          ],
+          "2-3": [
+            73,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7967772738725649
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8699559346091236
+          }
+        },
+        "missing_lead": 0
+      },
+      "at_precision": {
+        "average_precision": 0.8140511941091475,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9813087452417848,
+        "threshold": 0.44381773471832275,
+        "precision": 0.8169014084507042,
+        "recall": 0.7295597484276729,
+        "f1": 0.770764119601329,
+        "true_negative": 23132,
+        "false_positive": 52,
+        "false_negative": 86,
+        "true_positive": 232,
+        "times": {
+          "0-1": [
+            56,
+            63
+          ],
+          "1-2": [
+            103,
+            124
+          ],
+          "2-3": [
+            73,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7967772738725649
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8699559346091236
+          }
+        },
+        "missing_lead": 0
+      }
+    },
+    {
+      "model": "d128",
+      "source": "20261215-152455-565023-monitor",
+      "hidden": [
+        128,
+        64
+      ],
+      "activation": "relu",
+      "parameters": 18177,
+      "fit_ap": 0.9304856421464581,
+      "best_epoch": 13,
+      "capped": {
+        "average_precision": 0.8004082309797534,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9756983779748343,
+        "threshold": 0.3885015845298767,
+        "precision": 0.7985611510791367,
+        "recall": 0.6981132075471698,
+        "f1": 0.7449664429530202,
+        "true_negative": 23128,
+        "false_positive": 56,
+        "false_negative": 96,
+        "true_positive": 222,
+        "times": {
+          "0-1": [
+            56,
+            63
+          ],
+          "1-2": [
+            104,
+            124
+          ],
+          "2-3": [
+            62,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7836928856433207
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8576769262463272
+          }
+        },
+        "missing_lead": 0
+      },
+      "at_precision": {
+        "average_precision": 0.8004082309797534,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9756983779748343,
+        "threshold": 0.4058900773525238,
+        "precision": 0.8072727272727273,
+        "recall": 0.6981132075471698,
+        "f1": 0.7487352445193929,
+        "true_negative": 23131,
+        "false_positive": 53,
+        "false_negative": 96,
+        "true_positive": 222,
+        "times": {
+          "0-1": [
+            56,
+            63
+          ],
+          "1-2": [
+            104,
+            124
+          ],
+          "2-3": [
+            62,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7836928856433207
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8576769262463272
+          }
+        },
+        "missing_lead": 0
+      }
+    },
+    {
+      "model": "d3",
+      "source": "20261215-152455-565023-monitor",
+      "hidden": [
+        128,
+        64,
+        32
+      ],
+      "activation": "relu",
+      "parameters": 20225,
+      "fit_ap": 0.9327459559706116,
+      "best_epoch": 10,
+      "capped": {
+        "average_precision": 0.800981461236675,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9790299425758818,
+        "threshold": 0.5232852101325989,
+        "precision": 0.7971014492753623,
+        "recall": 0.6918238993710691,
+        "f1": 0.7407407407407407,
+        "true_negative": 23128,
+        "false_positive": 56,
+        "false_negative": 98,
+        "true_positive": 220,
+        "times": {
+          "0-1": [
+            55,
+            63
+          ],
+          "1-2": [
+            103,
+            124
+          ],
+          "2-3": [
+            62,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7835775730704323
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8588256859854824
+          }
+        },
+        "missing_lead": 0
+      },
+      "at_precision": {
+        "average_precision": 0.800981461236675,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9790299425758818,
+        "threshold": 0.5478388667106628,
+        "precision": 0.8118081180811808,
+        "recall": 0.6918238993710691,
+        "f1": 0.7470288624787776,
+        "true_negative": 23133,
+        "false_positive": 51,
+        "false_negative": 98,
+        "true_positive": 220,
+        "times": {
+          "0-1": [
+            55,
+            63
+          ],
+          "1-2": [
+            103,
+            124
+          ],
+          "2-3": [
+            62,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7835775730704323
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8588256859854824
+          }
+        },
+        "missing_lead": 0
+      }
+    },
+    {
+      "model": "d256",
+      "source": "20261215-152455-565023-monitor",
+      "hidden": [
+        256,
+        128
+      ],
+      "activation": "relu",
+      "parameters": 52737,
+      "fit_ap": 0.9575375755206228,
+      "best_epoch": 12,
+      "capped": {
+        "average_precision": 0.8081672688860552,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9777356754387108,
+        "threshold": 0.45824527740478516,
+        "precision": 0.7941176470588235,
+        "recall": 0.6792452830188679,
+        "f1": 0.7322033898305085,
+        "true_negative": 23128,
+        "false_positive": 56,
+        "false_negative": 102,
+        "true_positive": 216,
+        "times": {
+          "0-1": [
+            56,
+            63
+          ],
+          "1-2": [
+            102,
+            124
+          ],
+          "2-3": [
+            58,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7966184353617887
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.85555101881395
+          }
+        },
+        "missing_lead": 0
+      },
+      "at_precision": {
+        "average_precision": 0.8081672688860552,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9777356754387108,
+        "threshold": 0.49462252855300903,
+        "precision": 0.8052434456928839,
+        "recall": 0.6761006289308176,
+        "f1": 0.7350427350427351,
+        "true_negative": 23132,
+        "false_positive": 52,
+        "false_negative": 103,
+        "true_positive": 215,
+        "times": {
+          "0-1": [
+            56,
+            63
+          ],
+          "1-2": [
+            102,
+            124
+          ],
+          "2-3": [
+            57,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7966184353617887
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.85555101881395
+          }
+        },
+        "missing_lead": 0
+      }
+    },
+    {
+      "model": "dgelu",
+      "source": "20261215-152528-953410-monitor",
+      "hidden": [
+        32,
+        32
+      ],
+      "activation": "gelu",
+      "parameters": 3553,
+      "fit_ap": 0.8867620768632867,
+      "best_epoch": 17,
+      "capped": {
+        "average_precision": 0.8085179356922702,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9799661228086168,
+        "threshold": 0.46299079060554504,
+        "precision": 0.7978339350180506,
+        "recall": 0.6949685534591195,
+        "f1": 0.7428571428571429,
+        "true_negative": 23128,
+        "false_positive": 56,
+        "false_negative": 97,
+        "true_positive": 221,
+        "times": {
+          "0-1": [
+            54,
+            63
+          ],
+          "1-2": [
+            101,
+            124
+          ],
+          "2-3": [
+            66,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7906024521230443
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8635517715758745
+          }
+        },
+        "missing_lead": 0
+      },
+      "at_precision": {
+        "average_precision": 0.8085179356922702,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9799661228086168,
+        "threshold": 0.48119550943374634,
+        "precision": 0.8051470588235294,
+        "recall": 0.6886792452830188,
+        "f1": 0.7423728813559322,
+        "true_negative": 23131,
+        "false_positive": 53,
+        "false_negative": 99,
+        "true_positive": 219,
+        "times": {
+          "0-1": [
+            54,
+            63
+          ],
+          "1-2": [
+            100,
+            124
+          ],
+          "2-3": [
+            65,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7906024521230443
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8635517715758745
+          }
+        },
+        "missing_lead": 0
+      }
+    },
+    {
+      "model": "dleaky",
+      "source": "20261215-152528-953410-monitor",
+      "hidden": [
+        32,
+        32
+      ],
+      "activation": "leaky_relu",
+      "parameters": 3553,
+      "fit_ap": 0.9000371684371606,
+      "best_epoch": 24,
+      "capped": {
+        "average_precision": 0.8080310401848461,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9790384878315559,
+        "threshold": 0.4368908405303955,
+        "precision": 0.8035087719298246,
+        "recall": 0.720125786163522,
+        "f1": 0.7595356550580431,
+        "true_negative": 23128,
+        "false_positive": 56,
+        "false_negative": 89,
+        "true_positive": 229,
+        "times": {
+          "0-1": [
+            56,
+            63
+          ],
+          "1-2": [
+            102,
+            124
+          ],
+          "2-3": [
+            71,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7936159643508057
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8581617200424211
+          }
+        },
+        "missing_lead": 0
+      },
+      "at_precision": {
+        "average_precision": 0.8080310401848461,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9790384878315559,
+        "threshold": 0.4399237036705017,
+        "precision": 0.8091872791519434,
+        "recall": 0.720125786163522,
+        "f1": 0.762063227953411,
+        "true_negative": 23130,
+        "false_positive": 54,
+        "false_negative": 89,
+        "true_positive": 229,
+        "times": {
+          "0-1": [
+            56,
+            63
+          ],
+          "1-2": [
+            102,
+            124
+          ],
+          "2-3": [
+            71,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.7936159643508057
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8581617200424211
+          }
+        },
+        "missing_lead": 0
+      }
+    },
+    {
+      "model": "gelu32",
+      "source": "20261215-152530-322414-monitor",
+      "hidden": 32,
+      "activation": "gelu",
+      "parameters": 2497,
+      "fit_ap": 0.9021224408537342,
+      "best_epoch": 33,
+      "capped": {
+        "average_precision": 0.8216291470170305,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9819069809584575,
+        "threshold": 0.4547528624534607,
+        "precision": 0.8082191780821918,
+        "recall": 0.7421383647798742,
+        "f1": 0.7737704918032787,
+        "true_negative": 23128,
+        "false_positive": 56,
+        "false_negative": 82,
+        "true_positive": 236,
+        "times": {
+          "0-1": [
+            57,
+            63
+          ],
+          "1-2": [
+            109,
+            124
+          ],
+          "2-3": [
+            70,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.8074661248357738
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8679755238818558
+          }
+        },
+        "missing_lead": 0
+      },
+      "at_precision": {
+        "average_precision": 0.8216291470170305,
+        "positive_rate": 0.013530763339290272,
+        "roc_auc": 0.9819069809584575,
+        "threshold": 0.4547528624534607,
+        "precision": 0.8082191780821918,
+        "recall": 0.7421383647798742,
+        "f1": 0.7737704918032787,
+        "true_negative": 23128,
+        "false_positive": 56,
+        "false_negative": 82,
+        "true_positive": 236,
+        "times": {
+          "0-1": [
+            57,
+            63
+          ],
+          "1-2": [
+            109,
+            124
+          ],
+          "2-3": [
+            70,
+            131
+          ]
+        },
+        "by_type": {
+          "other_vehicle": {
+            "n": 21411,
+            "prevalence": 0.011069076642847136,
+            "ap": 0.8074661248357738
+          },
+          "waymo_sdc": {
+            "n": 2091,
+            "prevalence": 0.03873744619799139,
+            "ap": 0.8679755238818558
+          }
+        },
+        "missing_lead": 0
+      }
+    }
+  ]
+}

@@ -55,7 +55,7 @@ def predict(model, loader, device, smoke=False):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--data-dir', type=Path, default=ROOT / 'data' / 'dataset')
-    p.add_argument('--output-dir', type=Path, default=ROOT / 'results' / 'part_c' / 'final_tcn')
+    p.add_argument('--output-dir', type=Path, default=ROOT / "part_c" / "results" / "final_tcn")
     p.add_argument('--epochs', type=int, default=30)
     p.add_argument('--hidden', type=int, default=32)
     p.add_argument('--pos-weight', type=float, default=20.0)

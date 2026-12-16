@@ -136,7 +136,7 @@ def train_fold(kind, fold, x, y, groups, tr, va, args, device):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--data-dir', type=Path, default=ROOT / 'data' / 'dataset')
-    p.add_argument('--output-dir', type=Path, default=ROOT / 'results' / 'part_c')
+    p.add_argument('--output-dir', type=Path, default=ROOT / "part_c" / "results")
     p.add_argument('--model', choices=['gru', 'lstm', 'tcn', 'all'], default='gru')
     p.add_argument('--epochs', type=int, default=10)
     p.add_argument('--batch-size', type=int, default=512)

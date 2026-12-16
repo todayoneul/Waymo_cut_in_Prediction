@@ -2,6 +2,31 @@
 
 옆 차로의 상대 차량이 **앞으로 3초 안에 기준 차량 앞으로 끼어들지**를 과거 1초와 현재 정보만으로 예측한다. 데이터는 Waymo Open Motion Dataset v1.3.1 원본을 Colab에서 내려받지 않고 읽어 만들고, 정답은 미래 3초의 움직임을 보는 규칙으로 붙인 뒤 일부를 사람이 애니메이션으로 검토한다.
 
+## 최종 결과
+
+Validation에서 네 계열을 비교한 뒤, Windows에서 기존 Validation AP와 검출·오탐 수를 재현한 두 모델을 동일한 Test 24,404건에서 각각 한 번 평가했다. Test 점수로 모델이나 임계값을 변경하지 않았다.
+
+| 구분 | 모델 | Validation AP | Test AP | Test F1 | Test 진입 2~3초 전 검출 |
+|---|---|---:|---:|---:|---:|
+| [A](part_a/README.md) | Boosting ensemble | 0.8842 | 0.8847 | 0.8042 | 80 / 133 |
+| [B](part_b/README.md) | Residual MLP + Gap | 0.8414 | 미평가 | — | — |
+| [C](part_c/README.md) | TCN | 0.7025 | 미평가 | — | — |
+| [D](scripts/bev/) | 결합 BEV | 0.7332 | 0.7236 | 0.7105 | 55 / 133 |
+
+A와 D가 함께 검출한 조기 진입은 47건이었다. A만 33건, D만 8건을 검출했고 45건은 두 모델 모두 놓쳤다. [평가 절차와 환경](Final_evaluation.md) 및 [집계 결과](results/final_evaluation/)에서 임계값, 혼동행렬과 주행 구간 단위 비교를 확인할 수 있다.
+
+### 데이터와 실행 환경
+
+A·C·D는 11월 23일 구축본을 사용했다. Train 320건을 검토해 314건에 사람 판정을 적용하고 보류 6건을 제외했다. 별도의 추가 검토 112건은 label 신뢰성 분석에만 사용했다.
+
+| 분할 | 표본 | 양성 |
+|---|---:|---:|
+| Train | 117,502 | 1,585 |
+| Validation | 29,274 | 402 |
+| Test | 24,404 | 339 |
+
+B는 검토 전 11월 20일 구축본의 Train 117,508건을 사용했다. B와 C의 수치는 각 팀원이 기록한 Validation 결과다. A·D 평가에는 [requirements-eval.txt](requirements-eval.txt)를, B와 C에는 각 폴더의 requirements.txt를 별도 가상환경에서 사용한다.
+
 ## 전체 흐름
 
 ```text
@@ -21,13 +46,15 @@ Waymo 원본 64개 파일 (GCS, 내려받지 않고 읽기)
 | [dataset_build.ipynb](https://colab.research.google.com/drive/1690KK8uss6rPZL9GmYPZOO7XTMK-d9ZM) | 원본 처리부터 ZIP까지. 끊기면 다시 **모두 실행**하면 처리한 파일은 건너뛴다 |
 | [dataset_review.ipynb](https://colab.research.google.com/drive/1ThjYG8R907jxM7XgZNT7ZMgmSPyRjGRa) | 배치 검토. 검토자마다 이름표를 정하고, 버튼을 누를 때마다 판정 1건이 저장된다 |
 
-## 현재 데이터셋 (2026-11-20 구축)
+## 초기 데이터셋 (11월 20일 구축본, Part B 및 초기 실험)
+
+아래 표와 기본 ML 결과는 사람 판정을 반영하기 전 기록이다. 최종 비교에는 위 표의 모델별 구축본을 적용했다.
 
 | 분할 | 원본 파일 | 표본 | 양성 | 비고 |
 |---|---:|---:|---:|---|
 | train | 40개 (00000~00039) | 117,508 | 1,600 (1.36%) | 클래스 가중치 기준값 72.44 |
-| validation | 12개 (00900~00911) | 29,274 | 학습 직전까지 확인하지 않음 | train과 같은 주행 구간 6,961건·같은 입력 124건 제외 |
-| test | 12개 (00950~00961) | 24,404 | 마지막 평가 때 한 번만 확인 | 앞 분할과 같은 주행 구간 10,751건·같은 입력 218건 제외 |
+| validation | 12개 (00900~00911) | 29,274 | 초기 분석에서 제외 | train과 같은 주행 구간 6,961건·같은 입력 124건 제외 |
+| test | 12개 (00950~00961) | 24,404 | 초기 분석에서 제외 | 앞 분할과 같은 주행 구간 10,751건·같은 입력 218건 제외 |
 
 - 원본 장면 31,371개 → 같은 주행 구간 26,986개로 묶음(장면 2개 이상인 구간 3,885개, 두 분할에 걸친 구간 2,237개)
 - 같은 분할 안에서 입력이 완전히 같은 표본 2,487건을 제외해 분할 내부 중복 0건
@@ -36,10 +63,10 @@ Waymo 원본 64개 파일 (GCS, 내려받지 않고 읽기)
 - 방향 각도는 ±π 경계에서 튀지 않게 이어 붙인 뒤 feature를 계산한다
 - Feature: engineering 99개(움직임 64 + 도로·주변 차량 35) → 상관 필터 81개 → train 교차검증으로 고른 **76개**(`feature_names.json`의 `selected_engineered`)
 - train 주행 구간 5-fold 교차검증 AP: 99개 0.824 · 상관 필터 81개 0.826 · 선택 76개 0.826
-- 사람 검토 배치 64개(512건: train 320 · validation 96 · test 96), 현재 사람 판정 0건
+- 사람 검토 배치 64개(512건: train 320 · validation 96 · test 96), 이 구축 시점에는 판정 반영 전
 - 원본 ZIP: Google Drive `waymo_dataset/waymo_dataset.zip` (200 MB), 로컬 `data/waymo_dataset.zip`
 
-## 기본 ML 베이스라인 (train 주행 구간 5-fold 교차검증)
+## 초기 ML 베이스라인 (train 주행 구간 5-fold 교차검증)
 
 `scripts/train_baseline.py`의 `MODE = "train_cv"` 결과다. validation·test는 쓰지 않았다. F1은 같은 교차검증 예측에서 F1이 가장 높은 임계값을 고른 값이라 실제보다 약간 높게 나온다.
 
@@ -57,9 +84,8 @@ Waymo 원본 64개 파일 (GCS, 내려받지 않고 읽기)
 ## 지키는 원칙
 
 1. **분할은 데이터를 읽기 전에 원본 파일 번호로 정했다.** 같은 파일의 장면은 한 분할에만 들어가고, 원본 파일이 달라도 같은 주행 구간(Waymo 차량 위치가 겹치는 장면)은 앞 분할에만 남긴다. 교차검증도 주행 구간(`segment_id`) 단위로 나눈다.
-2. **validation·test는 학습 직전까지 보지 않는다.** 데이터 분석·그림·feature 선택은 train만 쓰고, validation·test는 표본 수만 센다.
-3. **실험은 train 교차검증, 최종 후보 비교와 분류 기준은 validation, test는 마지막에 한 번.** `scripts/train_baseline.py`의 `MODE`를 `"train_cv"` → `"validation"` → `"final_test"` 순서로 바꾼다. `"final_test"`는 모든 모델을 확정한 뒤 한 번만 실행한다.
-4. **미래 정보는 정답을 만들 때만 쓴다.** `samples.csv`의 `auto_label`, `entry_*`, `lead_time_s`는 입력으로 쓰지 않는다(`lead_time_s`는 다중 작업 학습의 회귀 정답으로만 사용).
+2. Feature 선택과 교차검증에는 Train만 사용했다. Validation은 후보 비교에 사용했다.
+3. 최종 평가에서는 A와 C의 Train OOF, B와 D의 Train monitor에서 고른 임계값을 사용했다. Test는 A와 D에 한정했다. 기존 baseline의 final_test 모드는 최종 보고서의 평가 절차에 포함되지 않는다.
 
 ## 데이터셋 파일 (`data/dataset/`)
 
@@ -154,7 +180,7 @@ uv run --python 3.12 scripts/train_baseline.py
 
 ### Part A · Tabular boosting
 
-선택 76개 feature와 baseline과 같은 주행 구간 5-fold에서 XGBoost·LightGBM을 HistGradientBoosting과 비교하고, 라이브러리별 hyperparameter를 탐색한 뒤 Validation에서 최종 모델을 정했다. **최종 모델은 탐색한 세 부스팅 모델의 logit 평균(E_boost3)이며 Validation AP는 0.885다(같은 설정의 baseline 0.861).** Test는 평가하지 않았다. 코드, 실행한 노트북, 결과, 그림, 실험 계획과 기록은 모두 [part_a/](part_a/README.md)에 있다. 원본은 [sbinml/waymo-cutin](https://github.com/sbinml/waymo-cutin)이다.
+선택 76개 feature와 baseline과 같은 주행 구간 5-fold에서 XGBoost·LightGBM을 HistGradientBoosting과 비교하고, 라이브러리별 hyperparameter를 탐색한 뒤 Validation에서 최종 모델을 정했다. **최종 모델은 탐색한 세 부스팅 모델의 logit 평균(E_boost3)이며 Validation AP는 0.885다(같은 설정의 baseline 0.861).** 이 표는 macOS의 초기 기록이다. Windows 재현 결과와 Test 평가는 상단 표에 정리했다. 코드, 실행한 노트북, 결과, 그림, 실험 계획과 기록은 모두 [part_a/](part_a/README.md)에 있다. 원본은 [sbinml/waymo-cutin](https://github.com/sbinml/waymo-cutin)이다.
 
 | 모델 (선택 76개) | Train 5-fold AP | Validation AP |
 |---|---:|---:|
@@ -171,6 +197,10 @@ uv pip install -r requirements.txt
 uv run jupyter lab                   # notebooks/ 의 노트북을 cpu_baselines → tuning → report → validation → extras 순서로 실행
 uv run python report_figures.py      # 결과 JSON에서 보고서용 그림을 다시 그린다
 ~~~
+
+### Part B · Tabular neural network
+
+선택한 76개 변수에 차로 진입 공간을 나타내는 7개 변수를 추가한 Residual MLP를 선정했다. Train monitor에서 정한 임계값 0.268513으로 Validation 양성 402건 중 302건을 검출했고 오탐은 87건이었다. [실험 및 재현 방법](part_b/README.md)과 [모델 설정](part_b/results/final_model.json)을 참조한다.
 
 ### Part C · Time-Series Model
 
@@ -262,4 +292,4 @@ python scripts/bev/combine_tree.py
 
 compare_cv.py는 기준 실행 cv-20cm-11f-resnet-crop과 표본, fold, 라벨이 같은지 확인한 뒤 fold별 AP 차이와 주행 구간 단위 bootstrap 구간을 출력한다. combine_tree.py는 기준 실행의 fold별 가중치(best.pt)가 필요하다. 중단된 실행은 resume_cv.py로 끝난 fold를 유지한 채 재개한다.
 
-결합 모델의 최종 학습은 python scripts/bev/train_combo.py OPTS --width 64 --final --out data/training_runs/reproduce-final로 재현한다. 결정 임계값은 Train monitor 구간에서 정한다. 기존 모델의 최종 학습은 위 train.py 명령에서 --fold 0을 --final로 바꾼다. 이 명령은 Validation 12개 샤드까지 평가한다. 단순히 결과를 확인할 때에는 저장된 요약표를 사용한다. Test 평가는 포함하지 않는다. Mac에서는 결과 파일을 그대로 열 수 있다. CUDA 실행 수치의 재현은 위 환경을 기준으로 한다.
+결합 모델의 최종 학습은 python scripts/bev/train_combo.py OPTS --width 64 --final --out data/training_runs/reproduce-final로 재현한다. 결정 임계값은 Train monitor 구간에서 정한다. 기존 모델의 최종 학습은 위 train.py 명령에서 --fold 0을 --final로 바꾼다. 이 명령은 Validation 12개 샤드까지 평가한다. 단순히 결과를 확인할 때에는 저장된 요약표를 사용한다. 이 학습 명령에는 Test 평가가 포함되지 않는다. 최종 Test 평가에는 scripts/frozen_eval.py를 사용했다. Mac에서는 결과 파일을 그대로 열 수 있다. CUDA 실행 수치의 재현은 위 환경을 기준으로 한다.

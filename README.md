@@ -195,11 +195,22 @@ uv run python report_figures.py      # 결과 JSON에서 보고서용 그림을 
 
 기본 비교에서는 TCN이 가장 높은 AP를 기록하였다. 여러 시간 범위의 움직임 변화를 추출하는 방식이 이번 예측 문제에 적합했을 가능성이 있다. TCN의 Epoch를 10에서 30으로 늘리자 Pooled AP가 0.5437에서 0.5962로 증가하였으며, 양성 가중치를 Balanced에서 20으로 낮추자 0.6268까지 증가하였다. 이때 고정 임계값 0.5에서 Pooled F1도 0.2408에서 0.4292로 증가하였으나 Recall은 감소하였다. 반면 Hidden Size를 64로 늘린 실험에서는 AP가 소폭 감소하여 모델 크기 증가에 따른 개선은 확인하지 못했다.
 
-**최종 후보는 Epoch 30, Hidden Size 32, Positive Weight 20을 적용한 TCN이다.** 기본 TCN 대비 Train Pooled AP가 약 0.0831 증가하였으며, 전체 Train 데이터로 재학습한 모델의 Validation AP는 0.7025, ROC-AUC는 0.9755이다. Validation에서 F1을 최대화한 임계값 0.9357에서 F1 0.6648(Precision 0.7386, Recall 0.6045)을 기록하였다. 이 F1은 임계값을 선정한 데이터에서 측정한 값이므로 낙관적일 수 있다. **Test는 평가하지 않았다.**
+**최종 모델은 Epoch 30, Hidden Size 32, Positive Weight 20을 적용한 TCN이다.** Train pooled AP는 0.6268이며, 전체 Train 데이터로 학습한 모델의 Validation AP는 0.7025이다. 최종 후보의 OOF 재현 및 checkpoint 검증에서 기존 AP가 정확히 재현되었다. Train OOF에서 F1을 최대화한 임계값 0.8814202547을 Validation에 그대로 적용하였다.
 
-결과는 사람 검토를 반영한 구축본(train 117,502건 · 양성 1,585건, validation 29,274건 · 양성 402건)에서 만들었다. 모델별 구조와 파라미터 수가 다르므로 성능 차이의 원인을 모델 구조만으로 단정하지 않는다. 진입 시간 구간별 Recall 분석 및 팀의 공통 평가 기준에 따른 임계값 분석은 추가 진행 예정이다.
+| 평가 항목 | Train OOF | Validation |
+|---|---:|---:|
+| AP | 0.6268 | 0.7025 |
+| ROC-AUC | 0.9672 | 0.9755 |
+| Precision | 0.6527 | 0.6553 |
+| Recall | 0.5691 | 0.6667 |
+| F1 | 0.6080 | 0.6609 |
+| 2~3초 전 검출 | 232/643 (36.08%) | 65/153 (42.48%) |
 
-학습 코드, 상세 결과, 모델 선정 과정 및 재현 방법은 [part_c/](part_c/README.md)에 정리하였다. 프로젝트 루트에서 실행하며 데이터는 `data/dataset/`에 둔다. 원본 데이터셋은 Git에 올리지 않는다.
+Validation 오탐은 임계값 0.5에서 940건, Train OOF 임계값에서 141건으로 감소하였다. 초기 Validation 자체에서 최적화한 F1 0.6648은 참고값이며 위 표에는 팀 공통 기준의 결과를 사용하였다. 2~3초 전 구간에서 Recall이 낮아지는 경향을 확인하였다. **Test는 평가하지 않았다.**
+
+결과는 사람 검토를 반영한 구축본(Train 117,502건 · 양성 1,585건, Validation 29,274건 · 양성 402건)에서 만들었다. A파트와의 정확한 fold 배정 일치는 SHA-256으로 검증하였다. 모델별 구조와 파라미터 수가 다르므로 성능 차이의 원인을 모델 구조만으로 단정하지 않는다.
+
+학습 코드 및 재현 방법은 [part_c/README.md](part_c/README.md), 상세 분석은 [최종 보고서](part_c/docs/report_part_c.md), 집계 결과는 [analysis/](part_c/results/analysis/), 그래프는 [figures/](part_c/figures/)에 정리하였다. 원본 데이터셋, checkpoint, 표본별 예측값은 Git에 올리지 않는다.
 
 ```powershell
 .\.venv\Scripts\python.exe part_c/train_part_c.py --model tcn --epochs 30 --pos-weight 20 --device cpu --output-dir part_c/results/reproduce/weight20

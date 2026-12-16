@@ -1,0 +1,10 @@
+{
+  "part_a_exact_fold_match": true,
+  "expected_part_a_hash": "254c96d3f7748cbd849ba05694f0596d741eb83cc69021ddee5970d4490001d9",
+  "computed_part_a_hash": "254c96d3f7748cbd849ba05694f0596d741eb83cc69021ddee5970d4490001d9",
+  "part_c_fold_fingerprint": "d3920ffb9edb7ac19b4ff5608b6f73545718596c56a7c091eae9cd1115bf9d64",
+  "part_a_hash_source": "origin/main:part_a/results/stage1_comparison.json",
+  "part_a_hash_format": "original train order, sample_id:1-based fold LF, UTF-8",
+  "source": "data/part_c_analysis/train_oof_predictions.csv",
+  "samples": 117502
+}

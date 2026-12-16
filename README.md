@@ -172,6 +172,42 @@ uv run jupyter lab                   # notebooks/ 의 노트북을 cpu_baselines
 uv run python report_figures.py      # 결과 JSON에서 보고서용 그림을 다시 그린다
 ~~~
 
+### Part C · Time-Series Model
+
+과거 1초부터 현재까지의 두 차량 상태를 시간 순서를 유지한 (11, 12) 형태로 입력하여 향후 3초 이내 Cut-in 발생 여부를 예측하였다. 기준 차량의 길이와 너비는 제외하였으며, 지도 및 주변 차량 정보는 사용하지 않았다. 주행 구간(`segment_id`) 기준 5-fold 교차검증에서 GRU·LSTM·TCN을 비교하고, TCN의 학습 횟수, 은닉층 크기 및 양성 가중치를 조정하였다.
+
+| 모델 | 학습 방식 |
+|---|---|
+| GRU | 갱신·리셋 게이트로 이전 시점의 은닉 상태를 갱신하며 시간 순서에 따른 차량의 움직임을 학습한다. |
+| LSTM | 입력·망각·출력 게이트와 셀 상태를 이용하여 이전 시점의 정보를 유지하고 시계열의 의존성을 학습한다. |
+| TCN | Causal convolution과 dilation(1, 2, 4)을 이용하여 여러 시간 범위의 움직임 특징을 추출한다. Residual connection을 적용하였다. |
+
+모든 모델은 AdamW와 양성 가중치를 적용한 `BCEWithLogitsLoss`로 학습하였다. 기본 비교는 Epoch 10, Hidden Size 32로 진행했으며, Balanced 양성 가중치는 각 학습 fold의 음성/양성 표본 수 비율을 사용하였다. 정규화 통계량은 각 학습 fold에서만 계산하였다.
+
+| 모델 | Train 5-fold Pooled AP | Validation AP |
+|---|---:|---:|
+| GRU | 0.4107 | — |
+| LSTM | 0.4266 | — |
+| TCN | 0.5437 | — |
+| TCN · Epoch 30 | 0.5962 | — |
+| TCN · Epoch 30, Hidden 64 | 0.5933 | — |
+| **TCN · Epoch 30, Weight 20** | **0.6268** | **0.7025** |
+
+기본 비교에서는 TCN이 가장 높은 AP를 기록하였다. 여러 시간 범위의 움직임 변화를 추출하는 방식이 이번 예측 문제에 적합했을 가능성이 있다. TCN의 Epoch를 10에서 30으로 늘리자 Pooled AP가 0.5437에서 0.5962로 증가하였으며, 양성 가중치를 Balanced에서 20으로 낮추자 0.6268까지 증가하였다. 이때 고정 임계값 0.5에서 Pooled F1도 0.2408에서 0.4292로 증가하였으나 Recall은 감소하였다. 반면 Hidden Size를 64로 늘린 실험에서는 AP가 소폭 감소하여 모델 크기 증가에 따른 개선은 확인하지 못했다.
+
+**최종 후보는 Epoch 30, Hidden Size 32, Positive Weight 20을 적용한 TCN이다.** 기본 TCN 대비 Train Pooled AP가 약 0.0831 증가하였으며, 전체 Train 데이터로 재학습한 모델의 Validation AP는 0.7025, ROC-AUC는 0.9755이다. Validation에서 F1을 최대화한 임계값 0.9357에서 F1 0.6648(Precision 0.7386, Recall 0.6045)을 기록하였다. 이 F1은 임계값을 선정한 데이터에서 측정한 값이므로 낙관적일 수 있다. **Test는 평가하지 않았다.**
+
+결과는 사람 검토를 반영한 구축본(train 117,502건 · 양성 1,585건, validation 29,274건 · 양성 402건)에서 만들었다. 모델별 구조와 파라미터 수가 다르므로 성능 차이의 원인을 모델 구조만으로 단정하지 않는다. 진입 시간 구간별 Recall 분석 및 팀의 공통 평가 기준에 따른 임계값 분석은 추가 진행 예정이다.
+
+학습 코드, 상세 결과, 모델 선정 과정 및 재현 방법은 [part_c/](part_c/README.md)에 정리하였다. 프로젝트 루트에서 실행하며 데이터는 `data/dataset/`에 둔다. 원본 데이터셋은 Git에 올리지 않는다.
+
+```powershell
+.\.venv\Scripts\python.exe part_c/train_part_c.py --model tcn --epochs 30 --pos-weight 20 --device cpu --output-dir part_c/results/reproduce/weight20
+.\.venv\Scripts\python.exe part_c/train_part_c_final.py --device cpu --output-dir part_c/results/reproduce/final
+```
+
+위 명령은 Windows PowerShell의 가상환경 구성 후 실행한다. 기존 결과를 보존하려면 새 출력 경로를 사용한다.
+
 ### Part D · 과거 1초 BEV
 
 [build_bev.ipynb](https://colab.research.google.com/drive/1_MLlpAHVqvZlnhrvdeK2YSlpVwveU-aD)는 검토를 반영한 기존 표본을 원본 장면에 다시 연결한다. 기본 범위는 Train 00000번이다. 결과는 내 드라이브의 `bev_sequences/train_00000.zip`에 저장한다. 다른 Train 파일을 변환할 때는 첫 준비 셀의 `FILE_NUMBERS`에 해당 번호를 넣는다. 완료 파일은 저장된 표본과 라벨이 일치할 때 재사용한다.

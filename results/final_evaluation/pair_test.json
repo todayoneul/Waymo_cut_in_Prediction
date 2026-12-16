@@ -1,0 +1,30 @@
+{
+  "segments": 2203,
+  "bootstrap_A_minus_D": {
+    "mean": 0.16081526926454923,
+    "ci95": [
+      0.12786486980846867,
+      0.19462815076332
+    ],
+    "repeats": 1000,
+    "seed": 1729
+  },
+  "positive": {
+    "both": 204,
+    "A_only": 63,
+    "D_only": 12,
+    "neither": 60
+  },
+  "early": {
+    "both": 47,
+    "A_only": 33,
+    "D_only": 8,
+    "neither": 45
+  },
+  "negative": {
+    "both": 14,
+    "A_only": 44,
+    "D_only": 39,
+    "neither": 23968
+  }
+}

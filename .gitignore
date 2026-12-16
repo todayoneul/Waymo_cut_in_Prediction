@@ -14,3 +14,6 @@ __pycache__/
 
 # 발표 자료 (PowerPoint 파일과 슬라이드용 이미지)
 presentation/
+
+# 로컬 평가 가중치
+/checkpoints/

@@ -17,3 +17,6 @@ presentation/
 
 # 로컬 평가 가중치
 /checkpoints/
+
+# Waymo 데이터에서 추출한 데모 표본 (제출 ZIP에만 포함)
+/demo/sample/

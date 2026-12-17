@@ -24,7 +24,7 @@ Waymo 차량 끼어들기 예측 팀 프로젝트에서 **파트 A(전통 ML)** 
 
 - A1~A4는 A0와 같은 설정(학습률 0.07, 200회, 잎 15개, L2 1.0)에서 라이브러리와 양성 가중치만 바꾼 것이다. A0를 넘은 조합은 없다.
 - S_*는 라이브러리별 무작위 탐색 30회로 고른 설정이다. 설정을 고를 때 train 전체가 쓰였으므로 교차검증 차이는 후보 선별에만 쓰고, 모델 교체는 validation에서 주행 구간 bootstrap의 95% 구간 하한이 0보다 클 때만 했다.
-- **최종 모델은 E_boost3, test에 쓸 임계값은 0.035808**이다([results/final_model.json](results/final_model.json)). validation F1 0.818(precision 0.856, recall 0.784)은 임계값을 고른 데이터의 값이라 낙관적이다. **test는 아직 평가하지 않았다.**
+- **최종 모델은 E_boost3**이다([results/final_model.json](results/final_model.json)). 이 파일의 임계값 0.035808은 validation에서 F1이 가장 높은 값이어서 validation F1 0.818(precision 0.856, recall 0.784)은 낙관적이다. 팀 보고서의 validation과 test 평가에서는 Windows 재현의 train OOF에서 정한 임계값 0.049382를 고정했다. test 결과(AP 0.8847, F1 0.8042)는 [../Final_evaluation.md](../Final_evaluation.md)에 있다.
 - validation AP는 A0보다 0.024 높아졌지만, 같은 precision에서 진입 2~3초 전 검출은 늘지 않았다(validation에서 A0 80/153, S_lightgbm 76/153). train 교차검증에서도 2.5~3초 전 재현율은 30% 안팎에 머물렀다.
 - 로지스틱 회귀와 랜덤 포레스트는 조정 뒤에도 AP 0.625, 0.790으로 A0보다 낮다.
 
@@ -72,5 +72,5 @@ uv run python report_figures.py      # results/*.json → figures/report/*.png
 
 - 결과는 **2026-11-23 구축본**(사람 검토 314건 반영, train 117,502건 · 양성 1,585건)으로 만들었다. 검토 반영 전 구축본(train 117,508건)에서는 수치가 달라진다. 노트북은 fold 배정 해시를 출력한다. 저장된 결과의 값은 `254c96d3…001d9`다(`results/stage1_comparison.json`의 `fold_hash`).
 - 저장된 수치는 macOS arm64(12코어)에서 실행한 값이다. 장비와 스레드 수는 각 결과 JSON의 `machine`에 있다.
-- `load_split`은 train과 validation만 읽는다. test 평가 코드는 없다.
+- `load_split`은 train과 validation만 읽는다. test 평가는 저장소의 `scripts/frozen_eval.py`에서 모델과 임계값을 고정한 뒤 한 번만 수행했다.
 - `dataset_build` 노트북은 공유 데이터셋을 덮어쓰므로 실행하지 않는다.

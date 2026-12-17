@@ -1,4 +1,4 @@
-# 보고서 3.2절: Feature Selection 단계별 AP를 Figure 5와 같은 fold와 환경에서 다시 계산한다.
+# 보고서 3.2절: Feature Selection 단계별 AP를 Figure 8과 같은 fold와 환경에서 다시 계산한다.
 # 선택 목록은 Colab 전처리의 feature_selection.json을 그대로 사용하고 Train만 읽는다.
 import json
 import sys

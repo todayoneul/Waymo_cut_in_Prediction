@@ -1,6 +1,6 @@
 # 최종 평가 재현
 
-보고서 7.2절의 Table 15는 11월 23일 구축본에서 평가한 Boosting ensemble(A)과 결합 BEV(D)를 비교한다. 결과 확인에는 데이터나 GPU가 필요 없다. [Boosting](results/final_evaluation/A_test.json), [BEV](results/final_evaluation/D_test.json), [검출 중복과 AP 차이](results/final_evaluation/pair_test.json)에 집계값을 저장했다. 표본별 예측 및 원본 데이터는 배포하지 않는다.
+보고서 7.2절의 Table 26은 11월 23일 구축본에서 평가한 Boosting ensemble(A)과 결합 BEV(D)를 비교한다. 결과 확인에는 데이터나 GPU가 필요 없다. [Boosting](results/final_evaluation/A_test.json), [BEV](results/final_evaluation/D_test.json), [검출 중복과 AP 차이](results/final_evaluation/pair_test.json)에 집계값을 저장했다. 표본별 예측 및 원본 데이터는 배포하지 않는다.
 
 |모델|고정한 threshold|Validation AP|Test AP|Test F1|TP / FP / FN / TN|진입 2~3초 전 검출|
 |---|---:|---:|---:|---:|---|---:|

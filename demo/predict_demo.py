@@ -1,4 +1,4 @@
-# 학습된 Boosting ensemble(3장)과 결합 BEV(6장)를 불러와 예시 Validation 표본을 예측한다.
+# 학습된 Boosting ensemble(3장), TCN(5장), 결합 BEV(6장)를 불러와 예시 Validation 표본을 예측한다.
 # 전체 데이터 없이 checkpoints/와 demo/sample/만으로 실행되며, 원래 예측 점수와 같은지 확인한다.
 # 실행: python demo/predict_demo.py            (GPU가 없으면 자동으로 CPU를 사용)
 #       python demo/predict_demo.py --models A  (Boosting만 실행)
@@ -13,7 +13,7 @@ from sklearn.metrics import average_precision_score, confusion_matrix
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLE = ROOT / "demo/sample"
 THRESHOLD_D = 0.30487456917762756
-TOLERANCE = {"A": 1e-9, "D": 1e-3}
+TOLERANCE = {"A": 1e-9, "C": 1e-4, "D": 1e-3}
 
 
 def logit(p, eps=1e-12):
@@ -44,6 +44,24 @@ def predict_boosting(folder, x):
          + logit(xgb.predict_proba(x)[:, 1]) - shift
          + logit(lgb.predict(x)))
     return sigmoid(z / 3)
+
+
+def predict_tcn(folder, x):
+    # 저장한 TCN 가중치와 전체 Train에서 구한 channel별 평균·표준편차로 CPU에서 예측한다.
+    import torch
+    sys.path.insert(0, str(ROOT / "05_time_series"))
+    from train_part_c import TCN
+
+    state = torch.load(folder / "tcn_model.pt", map_location="cpu", weights_only=True)
+    model = TCN(state["config"]["hidden"])
+    model.load_state_dict(state["model_state_dict"])
+    model.eval()
+    z = (x - state["mean"].numpy()) / state["std"].numpy()
+    scores = []
+    with torch.inference_mode():
+        for i in range(0, len(z), 512):
+            scores.append(torch.sigmoid(model(torch.from_numpy(z[i:i + 512]))).numpy().ravel())
+    return np.concatenate(scores).astype(np.float64)
 
 
 def predict_bev(sample_zip, sample_ids, velocity, device):
@@ -107,7 +125,7 @@ def report(name, y, lead, score, reference, threshold):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--models", nargs="+", choices=["A", "D"], default=["A", "D"])
+    p.add_argument("--models", nargs="+", choices=["A", "C", "D"], default=["A", "C", "D"])
     p.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
     a = p.parse_args()
     with np.load(SAMPLE / "validation_sample.npz") as s:
@@ -121,6 +139,11 @@ def main():
         score = predict_boosting(ROOT / "checkpoints/boosting", s["X_selected"])
         diff, changed = report("A. Boosting ensemble", y, lead, score, s["reference_A"], meta["threshold"])
         ok &= diff <= TOLERANCE["A"] and changed == 0
+    if "C" in a.models:
+        meta = json.loads((ROOT / "checkpoints/tcn/meta.json").read_text("utf8"))
+        score = predict_tcn(ROOT / "checkpoints/tcn", s["tcn_input"])
+        diff, changed = report("C. TCN (cpu)", y, lead, score, s["reference_C"], meta["threshold"])
+        ok &= diff <= TOLERANCE["C"] and changed == 0
     if "D" in a.models:
         import torch
         device = torch.device("cuda" if a.device == "auto" and torch.cuda.is_available() else

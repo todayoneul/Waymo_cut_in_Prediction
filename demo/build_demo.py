@@ -21,6 +21,7 @@ from threadpoolctl import threadpool_limits  # noqa: E402
 
 THRESHOLD_A = 0.04938201205627707
 EXPECTED_A = (0.8842302461523264, 306, 46)
+EXPECTED_C = (0.7024756118775755, 268, 141)
 THREADS = 10
 
 
@@ -42,6 +43,37 @@ def load_split(data, split, ix):
         x = np.ascontiguousarray(z["X_engineered"][pos][:, ix], dtype=np.float64)
         velocity = z["X_sequence"][pos][:, -1, :, 2:4].reshape(len(ids), 4).astype(np.float32)
     return ids, y, lead, seg, x, velocity
+
+
+def tcn_inputs(data, ids):
+    # 5장과 같이 기준 차량의 길이·폭을 뺀 11 frame × 12 channel 입력을 만든다.
+    with np.load(data / "inputs.npz") as z:
+        index = {str(k): i for i, k in enumerate(z["sample_id"])}
+        seq = z["X_sequence"][np.array([index[k] for k in ids])]
+    return np.concatenate((seq[:, :, 0, :5], seq[:, :, 1, :]), axis=-1).astype(np.float32)
+
+
+def add_tcn(data, demo):
+    # 5장 최종 TCN 가중치로 Validation 전체를 예측해 기록과 같은지 확인한 뒤 예시 표본에 입력과 점수를 더한다.
+    labels = rows(data / "labels.csv", "validation")
+    ids = np.array([r["sample_id"] for r in labels])
+    y = np.array([int(r["label"]) for r in labels])
+    ck = ROOT / "checkpoints/tcn"
+    meta = json.loads((ck / "meta.json").read_text("utf8"))
+    score = demo.predict_tcn(ck, tcn_inputs(data, ids))
+    tn, fp, fn, tp = confusion_matrix(y, score >= meta["threshold"]).ravel()
+    ap = average_precision_score(y, score)
+    print("Validation C", ap, tp, fp, flush=True)
+    assert abs(ap - EXPECTED_C[0]) < 1e-4 and (tp, fp) == EXPECTED_C[1:], "TCN 가중치가 기록과 다릅니다."
+    path = ROOT / "demo/sample/validation_sample.npz"
+    with np.load(path) as s:
+        s = {k: s[k] for k in s.files}
+    pos = {k: i for i, k in enumerate(ids)}
+    o = np.array([pos[k] for k in s["sample_id"]])
+    s["tcn_input"] = tcn_inputs(data, s["sample_id"])
+    s["reference_C"] = score[o]
+    np.savez_compressed(path, **s)
+    print("sample updated with TCN", len(o))
 
 
 def train_boosting(data, out):
@@ -83,10 +115,14 @@ def main():
                    help="결합 BEV의 원래 Validation 예측(predictions_validation.csv)")
     p.add_argument("--per-bin", type=int, default=40)
     p.add_argument("--negatives", type=int, default=280)
+    p.add_argument("--add-tcn", action="store_true", help="이미 만든 예시 표본에 TCN 입력과 점수만 추가한다.")
     a = p.parse_args()
     sys.path.insert(0, str(ROOT / "demo"))
     import predict_demo as demo
 
+    if a.add_tcn:
+        add_tcn(a.data, demo)
+        return
     ix = train_boosting(a.data, ROOT / "checkpoints/boosting")
     ids, y, lead, _, x, velocity = load_split(a.data, "validation", ix)
     score_a = demo.predict_boosting(ROOT / "checkpoints/boosting", x)

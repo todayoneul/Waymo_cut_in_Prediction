@@ -2,13 +2,11 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy==2.5.5", "scikit-learn==1.9.1"]
 # ///
-"""검토 Colab에서 내려받은 판정 CSV(data/reviews/*.csv)를 로컬 데이터셋(data/dataset)에 반영한다.
-
-- data/waymo_dataset.zip 원본에서 시작해 data/dataset/을 다시 구성하므로, 보류 판정을 나중에 확정으로 바꿔도 복구된다.
-- 판정 규칙은 데이터셋 만들기 노트북 7번과 같다.
-  - 끼어들기 있음/없음 → 그 값으로 라벨을 바꾸고 label_source = human
-  - 의견 갈림(conflict), 보류(uncertain), 제외(exclude) → 표본을 데이터셋에서 빼고 excluded.csv에 기록
-"""
+# 검토 Colab에서 내려받은 판정 CSV(data/reviews/*.csv)를 로컬 데이터셋(data/dataset)에 반영한다.
+# - data/waymo_dataset.zip 원본에서 시작해 data/dataset/을 다시 구성하므로, 보류 판정을 나중에 확정으로 바꿔도 복구된다.
+# - 판정 규칙은 데이터셋 만들기 노트북 7번과 같다.
+# - 끼어들기 있음/없음 → 그 값으로 라벨을 바꾸고 label_source = human
+# - 의견 갈림(conflict), 보류(uncertain), 제외(exclude) → 표본을 데이터셋에서 빼고 excluded.csv에 기록
 import csv
 import json
 import os

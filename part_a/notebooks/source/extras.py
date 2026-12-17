@@ -83,7 +83,7 @@ def split_hash(Xs, ys, idss):
     return common.data_hash(Xs, train.names[FEATURE_SET], ys, idss, np.zeros(len(ys), np.int8))
 
 def val_predict(label, build):
-    """train 전체로 학습해 validation 확률을 돌려준다(validation 노트북과 같은 저장 규칙)."""
+    # train 전체로 학습해 validation 확률을 돌려준다(validation 노트북과 같은 저장 규칙).
     settings = dict(stage="validation", label=label, feature_set=FEATURE_SET, model=build().get_params(),
                     train=split_hash(X, y, ids), validation=split_hash(Xva, yva, val.ids), versions=VERSIONS, threads=THREADS)
     def compute():

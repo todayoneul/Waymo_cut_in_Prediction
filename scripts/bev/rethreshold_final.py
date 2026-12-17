@@ -1,8 +1,7 @@
-"""Recompute a finished --final run's Validation F1 with the threshold chosen on its Train monitor partition.
-
-Runs before threshold_source="train_monitor" chose the threshold on Validation itself. This rescoring keeps the
-saved weights and Validation scores and replaces only the threshold. Usage: python scripts/bev/rethreshold_final.py <run>
-"""
+# 끝난 --final 실행의 Validation F1을 Train monitor에서 고른 threshold로 다시 계산한다.
+# threshold_source="train_monitor" 이전 실행은 Validation에서 threshold를 골랐다.
+# 저장된 가중치와 Validation 점수는 그대로 두고 threshold만 바꾼다.
+# 사용법: python scripts/bev/rethreshold_final.py <run>
 import argparse
 import csv
 import json

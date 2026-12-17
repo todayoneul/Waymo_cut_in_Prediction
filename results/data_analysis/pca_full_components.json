@@ -1,0 +1,10 @@
+{
+  "fold": 1,
+  "fit_samples": 94001,
+  "held_samples": 23501,
+  "held_positives": 338,
+  "original_99": 0.8470430112482465,
+  "standardized_99": 0.8482230913511505,
+  "all_99_components": 0.8000589323540205,
+  "explained_variance_all": 0.9999999999999998
+}

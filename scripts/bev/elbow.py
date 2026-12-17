@@ -1,4 +1,4 @@
-"""Explore driving contexts using Train-only standardized basic features, K-means and silhouette."""
+# Train으로 표준화한 기본 feature에 K-means와 silhouette을 적용해 주행 상황을 나눈다.
 import argparse
 import csv
 import json
@@ -23,7 +23,7 @@ def _load_basic_features(repo):
 
 
 def bend(x, y):
-    """Vertical distance below the endpoint chord after range normalization."""
+    # 범위를 정규화한 뒤 양 끝점을 잇는 선 아래로의 수직 거리
     x, y = np.asarray(x, dtype=float), np.asarray(y, dtype=float)
     if len(x) < 3 or x[-1] <= x[0] or y[0] <= y[-1]:
         return np.zeros_like(x), None
@@ -122,4 +122,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

@@ -1,4 +1,4 @@
-"""Colab에서 만든 데이터셋(waymo_dataset.zip을 푼 폴더) 읽기, 정합성 검사, 공통 평가 지표."""
+# Colab에서 만든 데이터셋(waymo_dataset.zip을 푼 폴더) 읽기, 정합성 검사, 공통 평가 지표.
 import csv
 import hashlib
 import json
@@ -105,7 +105,7 @@ def load_dataset(data_dir):
 
 
 def describe_splits(data, show_labels=("train",)):
-    """분할별 표본 수. 라벨 구성(양성 수)은 show_labels에 적은 분할만 보여준다."""
+    # 분할별 표본 수. 라벨 구성(양성 수)은 show_labels에 적은 분할만 보여준다.
     counts = {}
     for split in SPLITS:
         mask = data.mask(split)
@@ -118,7 +118,7 @@ def describe_splits(data, show_labels=("train",)):
 
 
 def deduplicate_split_mask(data, split_mask):
-    """같은 분할 안에 입력(X_sequence + X_basic)이 완전히 같은 행이 있으면 첫 행만 남기는 마스크를 돌려준다."""
+    # 같은 분할 안에 입력(X_sequence + X_basic)이 완전히 같은 행이 있으면 첫 행만 남기는 마스크를 돌려준다.
     keep = np.zeros(len(data.ids), dtype=bool)
     seen = set()
     for i in np.flatnonzero(split_mask):

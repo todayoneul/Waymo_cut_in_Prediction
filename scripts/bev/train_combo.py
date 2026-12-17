@@ -1,10 +1,8 @@
-"""Experiment 6: current-velocity planes and global average pooling in one model.
-
-Reuses train_velocity.py (velocity planes, fold-wise scaling) and train_pool.py (average pooling) without copying
-them. The channel width comes from the usual --width option. With --fold 0 it runs Train 5-fold; with --final it trains
-once on Train and evaluates the 12 Validation shards (Test is never read).
-Usage: python scripts/bev/train_combo.py <train.py options>
-"""
+# 실험 6: 현재 속도 plane과 global average pooling을 한 모델에 적용한다.
+# train_velocity.py(속도 plane, fold별 표준화)와 train_pool.py(average pooling)를 그대로 불러 쓴다.
+# channel width는 --width 옵션으로 정한다.
+# --fold 0이면 Train 5-fold, --final이면 Train 전체로 학습한 뒤 Validation 12개 shard를 평가한다(Test는 읽지 않음).
+# 사용법: python scripts/bev/train_combo.py <train.py 옵션>
 import hashlib
 from pathlib import Path
 

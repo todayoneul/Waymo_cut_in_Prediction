@@ -1,0 +1,84 @@
+{
+  "scenarios": 9695,
+  "reference_sdc": {
+    "n": 10452,
+    "positive": 396,
+    "rate": 0.03788748564867968
+  },
+  "target_sdc": {
+    "n": 10251,
+    "positive": 89,
+    "rate": 0.008682079797092967
+  },
+  "target_other": {
+    "n": 107251,
+    "positive": 1496,
+    "rate": 0.013948587891954387
+  },
+  "both_non_sdc": {
+    "n": 96799,
+    "positive": 1100,
+    "rate": 0.011363753757786754
+  },
+  "width_match_sdc": {
+    "n": 10251,
+    "positive": 89,
+    "rate": 0.008682079797092967
+  },
+  "width_match_other": {
+    "n": 54,
+    "positive": 1,
+    "rate": 0.018518518518518517
+  },
+  "both_sizes_sdc": {
+    "n": 10251,
+    "positive": 89,
+    "rate": 0.008682079797092967
+  },
+  "both_sizes_other": {
+    "n": 1,
+    "positive": 0,
+    "rate": 0.0
+  },
+  "lane_center_crossing": {
+    "10": {
+      "counts_changed_kept_by_near_far": [
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          137
+        ]
+      ],
+      "exploratory_fisher_p": 2.5693541342439957e-06
+    },
+    "20": {
+      "counts_changed_kept_by_near_far": [
+        [
+          7,
+          4
+        ],
+        [
+          18,
+          126
+        ]
+      ],
+      "exploratory_fisher_p": 0.0002713070031432496
+    },
+    "30": {
+      "counts_changed_kept_by_near_far": [
+        [
+          9,
+          2
+        ],
+        [
+          37,
+          107
+        ]
+      ],
+      "exploratory_fisher_p": 0.000321159933443789
+    }
+  }
+}

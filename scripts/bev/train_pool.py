@@ -1,4 +1,4 @@
-"""Train-only ablation: keep the 384-channel reduction and change only global pooling."""
+# Train 전용 ablation: 384-channel 축소는 유지하고 global pooling만 바꾼다.
 import argparse
 import hashlib
 from pathlib import Path

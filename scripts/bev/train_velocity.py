@@ -1,4 +1,4 @@
-"""Experiment 2: pass raw current velocities through workers, scale in the main process."""
+# 실험 2: 원래 현재 속도를 worker로 넘기고 표준화는 main process에서 한다.
 import hashlib
 from sklearn.model_selection import StratifiedGroupKFold
 from pathlib import Path
@@ -33,7 +33,7 @@ class Motion(train.Sequences):
 
 
 def augment(x, z):
-    # Current reference/target are channels 32,33 in the original stack.
+    # 원래 stack에서 현재 기준/대상 차량은 channel 32, 33이다.
     masks = x[:, 32:34].repeat_interleave(2, dim=1)
     return torch.cat((x, masks * z[:, :, None, None]), dim=1)
 
@@ -44,7 +44,7 @@ def scale(v, fit):
 
 
 def use_scaler(args, data, fit, name):
-    """Standardize with fit-partition statistics only and route every forward pass through the velocity planes."""
+    # fit 구간 통계로만 표준화하고 모든 forward에서 속도 plane을 거치게 한다.
     mean, std = scale(data.v, fit)
     original_save(args.out / f"scaler-{name}.json",
                   dict(fit_n=len(fit), mean=mean.tolist(), std=std.tolist()))
@@ -65,7 +65,7 @@ def run(args, data, loader, fold, fit, monitor, outer, device):
 
 
 def run_final(args, data, loader, device):
-    # Same split as train.run_final, so the scaler sees exactly its fit partition.
+    # train.run_final과 같은 분할이라 scaler는 fit 구간만 본다.
     fit, _ = next(StratifiedGroupKFold(5, shuffle=True, random_state=args.seed).split(data.y, data.y, data.groups))
     use_scaler(args, data, fit, "final")
     return original_final(args, data, loader, device)

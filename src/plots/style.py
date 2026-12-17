@@ -1,4 +1,4 @@
-"""모든 그림이 같은 글꼴, 색, 크기, 저장 방식을 쓰도록 모은 설정."""
+# 모든 그림이 같은 글꼴, 색, 크기, 저장 방식을 쓰도록 모은 설정.
 from pathlib import Path
 
 import matplotlib
@@ -61,13 +61,13 @@ def configure_plots():
 
 
 def grid_lines(ax, axis="y"):
-    """옅은 눈금선을 데이터 뒤에 둔다."""
+    # 옅은 눈금선을 데이터 뒤에 둔다.
     ax.grid(axis=axis, color=GRID, lw=.8)
     ax.set_axisbelow(True)
 
 
 def note(fig, text):
-    """그림 아래 왼쪽에 한 줄 설명을 넣는다."""
+    # 그림 아래 왼쪽에 한 줄 설명을 넣는다.
     fig.text(.01, .005, text, ha="left", va="bottom", fontsize=10.5, color=MUTED)
 
 

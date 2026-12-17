@@ -1,4 +1,4 @@
-"""Train one BEV configuration on Train-only grouped folds. Run from the repository root."""
+# Train 전용 grouped fold에서 BEV 설정 하나를 학습한다. 저장소 루트에서 실행한다.
 import argparse
 import csv
 import hashlib
@@ -23,8 +23,8 @@ from torch import nn
 from torch.utils.data import DataLoader, Dataset, Sampler
 
 CHANNELS = ["lane_center", "road_lines_and_edges", "reference", "target", "other_vehicles"]
-# The two map layers do not change over time, so they enter the network once.
-# Vehicle layers (reference, target, other vehicles) are stacked for every frame, oldest first.
+# 지도 layer 2개는 시간에 따라 변하지 않아 한 번만 입력한다.
+# 차량 layer(기준, 대상, 주변 차량)는 frame마다 과거부터 쌓는다.
 MAP_LAYERS = {"all": [0, 1], "pair-map": [0, 1], "pair": []}
 VEHICLE_LAYERS = {"all": [0, 1, 2], "pair-map": [0, 1], "pair": [0, 1]}
 
@@ -112,11 +112,11 @@ class Sequences(Dataset):
             target_xy = arrays["centers"][-1, 1]
             target_on_right = self.mirror and target_xy[1] < 0
         if self.mask_others:
-            vehicles[:, 2] = 0  # mask all frames before generating either view
+            vehicles[:, 2] = 0  # view를 만들기 전에 모든 frame을 가린다.
         planes = np.concatenate((maps, vehicles.reshape(-1, *vehicles.shape[-2:])))
         if target_on_right:
-            # Mirror about the reference vehicle's row (row r <-> H - r) so the target is always on the left (+y),
-            # the same convention src/features.py uses for the tabular features.
+            # 기준 차량 행을 축으로 뒤집어(row r <-> H - r) 대상 차량을 항상 왼쪽(+y)에 둔다.
+            # src/features.py의 tabular feature와 같은 규칙이다.
             planes = np.roll(planes[:, ::-1], 1, axis=1)
         if self.target_crop:
             tx = float(target_xy[0])
@@ -142,7 +142,7 @@ class Sequences(Dataset):
 
 
 class EpochSampler(Sampler):
-    """Index list that can change between passes, so one DataLoader keeps its worker processes."""
+    # 실행마다 바뀌는 index 목록. DataLoader 하나가 worker process를 유지한다.
 
     def __init__(self):
         self.indices = []
@@ -160,12 +160,12 @@ def make_loader(data, batch, workers, device):
 
 
 def activation(name):
-    # Lec11 pp.12-15: leaky ReLU keeps a small gradient for negative inputs, so units cannot die.
+    # Lec11 pp.12-15: leaky ReLU는 음수 입력에도 작은 gradient를 남긴다.
     return nn.LeakyReLU(0.01) if name == "leaky" else nn.ReLU()
 
 
 def conv_block(in_channels, out_channels, kernel, stride, padding, batchnorm, act="relu"):
-    # Lec11 p.23: BN before the activation makes the convolution bias redundant.
+    # Lec11 p.23: activation 앞에 BN이 있어 convolution bias가 필요 없다.
     layers = [nn.Conv2d(in_channels, out_channels, kernel, stride=stride, padding=padding, bias=not batchnorm)]
     if batchnorm:
         layers.append(nn.BatchNorm2d(out_channels))
@@ -199,7 +199,7 @@ class ResBlock(nn.Module):
 
 
 class ResNetBEV(nn.Module):
-    """20 cm CoordConv + 3-stage residual backbone + Avg/Max pooling head."""
+    # 20 cm CoordConv + 3단계 residual backbone + Avg/Max pooling head
 
     def __init__(self, in_channels, width, dropout, batchnorm, act="relu", out_dim=1, target_crop=False,
                  time_detach=False):
@@ -274,7 +274,7 @@ class ResNetBEV(nn.Module):
 
 
 class DetachedTimeWrapper(nn.Module):
-    """Wrap a CNN backbone ending at 64-unit features with separate classification and detached time heads."""
+    # 64-unit feature로 끝나는 CNN backbone에 분류 head와 분리된 시간 head를 붙인다.
 
     def __init__(self, features):
         super().__init__()
@@ -289,13 +289,11 @@ class DetachedTimeWrapper(nn.Module):
 
 def network(in_channels, resolution, width, dropout, batchnorm, act="relu", model_type="cnn", time_head=False,
             target_crop=False, time_detach=False):
-    """Conv -> [BatchNorm] -> ReLU blocks, a 3x6 spatial grid and a small dense head.
-
-    The 1 m input (48x96) passes three 3x3 stride-2 blocks and ends at 6x12 (receptive field 15 m).
-    The 20 cm input (240x480) first passes a 5x5 stride-5 block that turns each 1 m cell's 25 sub-cells
-    into learned features, then the same three blocks. Both resolutions therefore share the grid and
-    receptive field, and a comparison isolates the effect of sub-metre detail.
-    """
+    # Conv -> [BatchNorm] -> ReLU block, 3x6 공간 격자, 작은 dense head로 구성한다.
+    # 1 m 입력(48x96)은 3x3 stride-2 block 3개를 거쳐 6x12가 된다(receptive field 15 m).
+    # 20 cm 입력(240x480)은 먼저 5x5 stride-5 block으로 1 m 칸의 세부 칸 25개를 feature로 바꾼 뒤
+    # 같은 block 3개를 거친다. 두 해상도의 격자와 receptive field가 같아
+    # 비교 결과에는 1 m보다 작은 세부 정보의 효과만 남는다.
     out_dim = 2 if time_head else 1
     if model_type == "resnet":
         if resolution != "20cm":
@@ -333,7 +331,7 @@ def network(in_channels, resolution, width, dropout, batchnorm, act="relu", mode
         model = nn.Sequential(*layers, nn.AdaptiveAvgPool2d((3, 6)), nn.Flatten(), *head)
     for module in model.modules():
         if isinstance(module, (nn.Conv2d, nn.Linear)):
-            # He initialization, Lec11 pp.9-11
+            # He 초기화, Lec11 pp.9-11
             nn.init.kaiming_normal_(module.weight, a=0.01 if act == "leaky" else 0, nonlinearity="leaky_relu")
             if module.bias is not None:
                 nn.init.zeros_(module.bias)
@@ -341,12 +339,12 @@ def network(in_channels, resolution, width, dropout, batchnorm, act="relu", mode
         nn.init.xavier_uniform_(model.out.weight)
         nn.init.xavier_uniform_(model.time_out.weight)
     else:
-        nn.init.xavier_uniform_(model[-1].weight)  # sigmoid output layer
+        nn.init.xavier_uniform_(model[-1].weight)  # sigmoid 출력층
     return model
 
 
 def fold_partitions(y, groups, seed):
-    """Five outer folds by drive segment. Each outer training part is split again into fit and monitor segments."""
+    # 주행 구간 단위 outer fold 5개. 각 outer 학습 부분을 다시 fit과 monitor로 나눈다.
     for fold, (fit_pool, outer) in enumerate(GroupKFold(5).split(y, y, groups), 1):
         inner = StratifiedGroupKFold(4, shuffle=True, random_state=seed + fold)
         fit_idx, monitor_idx = next(inner.split(fit_pool, y[fit_pool], groups[fit_pool]))
@@ -377,7 +375,7 @@ def forward_batch(model, images, device):
 
 @torch.inference_mode()
 def predict(model, loader, indices, device, prior_shift, has_time=False):
-    """Scores at the natural class ratio. prior_shift undoes the 1:neg-ratio resampling used in training."""
+    # 원래 class 비율 기준의 점수. prior_shift로 학습 때의 1:neg-ratio 재표집을 되돌린다.
     model.eval()
     loader.sampler.indices = indices.tolist()
     logits = []
@@ -544,7 +542,7 @@ def load_reference_types(repo, expected_split="validation"):
 
 
 def run_final(args, data, loader, device):
-    """Train once on Train (80% fit / 20% monitor via StratifiedGroupKFold(5)) and evaluate Validation shards."""
+    # Train에서 한 번 학습하고(StratifiedGroupKFold(5)로 fit 80% / monitor 20%) Validation shard를 평가한다.
     out = args.out
     y, groups = data.y, data.groups
     splitter = StratifiedGroupKFold(5, shuffle=True, random_state=args.seed)
@@ -660,7 +658,7 @@ def run_final(args, data, loader, device):
 
     evaluate, validation_threshold = load_repo_metrics(args.repo)
     bootstrap_f1 = load_repo_bootstrap(args.repo)
-    # The decision threshold comes from the Train monitor partition and is applied to Validation unchanged.
+    # threshold는 Train monitor에서 정해 Validation에 그대로 적용한다.
     threshold = validation_threshold(y[monitor], mon_scores)
     metrics = evaluate(val_y, val_scores, threshold)
     metrics["bce"] = float(val_bce)

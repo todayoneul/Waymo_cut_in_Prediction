@@ -1,0 +1,23 @@
+{
+  "source": "Report 4.10, Table 7(h), Residual MLP + Gap (83), reported metrics only",
+  "train_count": 117508,
+  "threshold": 0.268513,
+  "average_precision": 0.84141,
+  "f1": 0.76359,
+  "true_positive": 302,
+  "false_positive": 87,
+  "recall_bins": {
+    "0-1s": {
+      "found": 111,
+      "total": 118
+    },
+    "1-2s": {
+      "found": 121,
+      "total": 131
+    },
+    "2-3s": {
+      "found": 70,
+      "total": 153
+    }
+  }
+}

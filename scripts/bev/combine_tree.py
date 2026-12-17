@@ -1,8 +1,7 @@
-"""Experiment 5 (Train only): does the BEV score add information to the tabular tree?
-
-For each outer fold the tree is refit on the same fit partition as the BEV model. The stacker sees only the
-monitor partition, so no outer label enters any fitted parameter. Run from the repository root.
-"""
+# 실험 5 (Train만 사용): BEV 점수가 tabular tree에 정보를 더하는지 확인한다.
+# outer fold마다 tree를 BEV 모델과 같은 fit 구간으로 다시 학습한다.
+# stacker는 monitor 구간만 보므로 outer label은 학습에 들어가지 않는다.
+# 저장소 루트에서 실행한다.
 import argparse
 import json
 import sys
@@ -24,7 +23,7 @@ from src.dataset import validation_threshold
 from src.models import boosting
 
 OUT = ROOT / "ab05-tree-bev"
-TREE = (0.07, 15, 60, 200)  # team's best Train-CV setting, class_weight="balanced"
+TREE = (0.07, 15, 60, 200)  # 팀의 최고 Train-CV 설정, class_weight="balanced"
 
 
 def logit(p):
@@ -44,12 +43,13 @@ def partitions(data):
 
 
 def bev_scores(data, folds, device, limit=None, workers=4):
-    """Rescore monitor and outer with the base checkpoints; outer must reproduce predictions.csv."""
+    # 기본 checkpoint로 monitor와 outer를 다시 채점한다.
+    # outer 결과는 predictions.csv와 같아야 한다.
     args = read(BASE / "run.json")["args"]
     model = train.network(data.in_channels, "20cm", args["width"], args["dropout"], True, model_type="resnet",
                           time_head=True, target_crop=True, time_detach=True).to(device)
     loader = train.make_loader(data, args["batch"], workers, device)
-    # Monitor partitions overlap across folds, so monitor scores are kept per fold. Outer partitions are disjoint.
+    # monitor 구간은 fold끼리 겹쳐 fold별로 보관한다. outer 구간은 겹치지 않는다.
     scores = {"monitor": {}, "outer": np.full(len(data), np.nan)}
     check = []
     for k, fit, monitor, outer in folds:
@@ -72,7 +72,7 @@ def bev_scores(data, folds, device, limit=None, workers=4):
         labels = data.y[outer[:n]]
         ap_gap = abs(average_precision_score(labels, saved) - average_precision_score(labels, scores["outer"][outer[:n]]))
         check.append(dict(fold=k, max_abs_prob_diff=diff, ap_diff=float(ap_gap), monitor_ap_diff=float(mon_gap)))
-        # cuDNN kernels are not bitwise deterministic. Require numerically equivalent scores and AP.
+        # cuDNN 연산은 비트 단위로 같지 않아 점수와 AP가 수치상 같은지만 확인한다.
         require(diff < 1e-3 and ap_gap < 1e-4, f"fold {k}: rescored outer differs ({diff}, AP {ap_gap})")
         print(f"fold {k}: BEV rescored, max |diff| {diff:.2e}, AP diff {ap_gap:.2e}", flush=True)
     return scores, check

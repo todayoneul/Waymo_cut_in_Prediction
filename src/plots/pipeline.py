@@ -1,4 +1,4 @@
-"""원본 장면에서 학습 표본이 만들어지고 전체 데이터셋이 완성되는 과정을 그린다."""
+# 원본 장면에서 학습 표본이 만들어지고 전체 데이터셋이 완성되는 과정을 그린다.
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import ListedColormap, to_rgb
@@ -18,7 +18,7 @@ MAP_NAMES = {"lane": "Lane centerline", "road_line": "Road line", "road_edge": "
 
 
 def relative_track(reference, target, frames):
-    """각 시점마다 그 시점의 기준 차량 좌표계에서 본 상대 차량의 앞뒤/좌우 위치."""
+    # 각 시점마다 그 시점의 기준 차량 좌표계에서 본 상대 차량의 앞뒤/좌우 위치.
     values = []
     for j in frames:
         transform, _ = frame_of(reference[j])
@@ -27,7 +27,7 @@ def relative_track(reference, target, frames):
 
 
 def maneuver_bounds(tracks, row):
-    """기준 시점의 기준 차량 좌표계에서 두 차량의 -1초~+3초 경로가 모두 보이는 범위."""
+    # 기준 시점의 기준 차량 좌표계에서 두 차량의 -1초~+3초 경로가 모두 보이는 범위.
     ref, tgt = tracks[int(row["reference_id"])], tracks[int(row["target_id"])]
     t0 = int(row["anchor_frame"])
     transform, _ = frame_of(ref[t0])
@@ -36,10 +36,8 @@ def maneuver_bounds(tracks, row):
 
 
 def draw_maneuver(ax, items, scene, tracks, row, bounds):
-    """기준 시점(0초)의 Reference와 Target만 그리고 과거 1초(실선), 미래 3초(점선), 진입 확인 위치(점선 상자)를 겹친다.
-
-    주변 차량은 두 차량의 움직임을 가려서 이 그림에서는 그리지 않는다.
-    """
+    # 기준 시점(0초)의 Reference와 Target만 그리고 과거 1초(실선), 미래 3초(점선), 진입 확인 위치(점선 상자)를 겹친다.
+    # 주변 차량은 두 차량의 움직임을 가려서 이 그림에서는 그리지 않는다.
     ref_id, tgt_id = int(row["reference_id"]), int(row["target_id"])
     ref, tgt = tracks[ref_id], tracks[tgt_id]
     t0, entry = int(row["anchor_frame"]), int(row["entry_frame"])
@@ -343,4 +341,3 @@ def plot_dataset_build(output_dir, info):
     ax.spines["left"].set_visible(False)
     ax.set_title("최종 Split", loc="left")
     save(fig, output_dir, "09_dataset_build")
-

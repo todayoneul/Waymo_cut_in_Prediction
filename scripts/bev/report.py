@@ -1,4 +1,4 @@
-"""Render recorded training decisions and outer-fold performance using only completed folds."""
+# 완료된 fold만으로 학습 기록과 outer fold 성능을 그린다.
 import argparse
 import csv
 import json
@@ -26,7 +26,7 @@ def curves(directory, title):
     epochs = col("epoch")
     fig, axes = plt.subplots(2, 2, figsize=(11, 7), layout="constrained")
     loss, ap, lr, elbow = axes.flat
-    # The two losses use different class ratios, so each gets its own axis.
+    # 두 loss는 class 비율이 달라 축을 따로 쓴다.
     loss.plot(epochs, col("fit_bce_sampled"), "o-", color="#3b7dd8", label="Fit BCE (resampled 1:neg-ratio)")
     loss.set(ylabel="Fit BCE")
     natural = loss.twinx()
@@ -122,4 +122,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

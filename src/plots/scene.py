@@ -1,8 +1,6 @@
-"""검토 Colab 화면과 같은 방식으로 도로 장면을 그린다.
-
-어두운 도로 위에 흰색·노란색 차선, 보라색 중앙 분리대, 민트색 도로 경계, 회색 점선 차로 중심선을 그리고
-기준 차량은 파란색, 상대 차량은 주황색, 주변 차량은 회색으로 표시한다.
-"""
+# 검토 Colab 화면과 같은 방식으로 도로 장면을 그린다.
+# 어두운 도로 위에 흰색·노란색 차선, 보라색 중앙 분리대, 민트색 도로 경계, 회색 점선 차로 중심선을 그리고
+# 기준 차량은 파란색, 상대 차량은 주황색, 주변 차량은 회색으로 표시한다.
 import matplotlib.patheffects as path_effects
 import numpy as np
 from matplotlib.lines import Line2D
@@ -27,7 +25,7 @@ LINE_STYLE = {
 
 
 def line_kind(kind, line_type):
-    """Waymo 지도 요소 종류와 선 번호를 그림의 선 종류로 바꾼다 (검토 Colab과 같은 규칙)."""
+    # Waymo 지도 요소 종류와 선 번호를 그림의 선 종류로 바꾼다 (검토 Colab과 같은 규칙).
     if kind == "lane":
         return "center"
     if kind == "road_edge":
@@ -40,7 +38,7 @@ def line_kind(kind, line_type):
 
 
 def road_axes(ax, xlim, ylim, show_ticks=False, scale_bar=True):
-    """도로 배경을 칠하고 축 범위를 맞춘다. 눈금을 숨기면 10 m 축척 막대를 넣는다."""
+    # 도로 배경을 칠하고 축 범위를 맞춘다. 눈금을 숨기면 10 m 축척 막대를 넣는다.
     ax.set_facecolor(ROAD)
     ax.set(xlim=xlim, ylim=ylim, aspect="equal")
     for spine in ax.spines.values():
@@ -58,7 +56,7 @@ def road_axes(ax, xlim, ylim, show_ticks=False, scale_bar=True):
 
 
 def draw_road(ax, items, transform=lambda xy: xy, show_centers=True):
-    """지도 요소(map_items 결과)를 그린다. 횡단보도는 도로보다 조금 밝게 칠한다."""
+    # 지도 요소(map_items 결과)를 그린다. 횡단보도는 도로보다 조금 밝게 칠한다.
     for kind, line_type, points in items:
         xy = transform(points)
         if kind in ("lane", "road_line", "road_edge") and len(xy) >= 2:
@@ -72,7 +70,7 @@ def draw_road(ax, items, transform=lambda xy: xy, show_centers=True):
 
 
 def outline(state, transform):
-    """차량 상자(앞쪽이 뾰족한 오각형)의 꼭짓점. state = x, y, 방향, vx, vy, 길이, 너비, 유효."""
+    # 차량 상자(앞쪽이 뾰족한 오각형)의 꼭짓점. state = x, y, 방향, vx, vy, 길이, 너비, 유효.
     x, y, heading, _, _, length, width, _ = state
     forward = np.array([np.cos(heading), np.sin(heading)])
     left = np.array([-forward[1], forward[0]])
@@ -85,7 +83,7 @@ def outline(state, transform):
 
 
 def draw_vehicle(ax, state, transform, color, label=None, z=6, label_side=1):
-    """차량을 그린다. 이름표는 label_side 쪽(+1 위, -1 아래)에 화면 크기와 상관없이 일정한 간격으로 붙인다."""
+    # 차량을 그린다. 이름표는 label_side 쪽(+1 위, -1 아래)에 화면 크기와 상관없이 일정한 간격으로 붙인다.
     ax.add_patch(Polygon(outline(state, transform), closed=True, facecolor=color,
                          edgecolor="white" if color in (REF, TGT) else "#c9d4de",
                          lw=1.2 if color in (REF, TGT) else .5, zorder=z))
@@ -97,11 +95,9 @@ def draw_vehicle(ax, state, transform, color, label=None, z=6, label_side=1):
 
 
 def draw_agents(ax, scene, tracks, frame, transform, roles=None, show_people=True, show_others=True):
-    """한 시점의 모든 차량(주변 차량은 회색)과 보행자·자전거를 그린다. roles = {차량 ID: (색, 이름표)}.
-
-    역할 차량이 두 대이면 서로의 이름표가 겹치지 않도록 상대 차량 쪽의 반대편에 이름표를 붙인다.
-    show_others=False이면 roles에 있는 차량만 그린다.
-    """
+    # 한 시점의 모든 차량(주변 차량은 회색)과 보행자·자전거를 그린다. roles = {차량 ID: (색, 이름표)}.
+    # 역할 차량이 두 대이면 서로의 이름표가 겹치지 않도록 상대 차량 쪽의 반대편에 이름표를 붙인다.
+    # show_others=False이면 roles에 있는 차량만 그린다.
     roles = roles or {}
     sides = {}
     if len(roles) == 2:
@@ -138,14 +134,14 @@ def road_legend(include_people=False):
 
 
 def view_bounds(points, margin_x=(8, 10), margin_y=4.5, min_half_height=7):
-    """두 차량 경로가 모두 보이는 범위. points = (N, 2) 좌표."""
+    # 두 차량 경로가 모두 보이는 범위. points = (N, 2) 좌표.
     low, high = points.min(axis=0), points.max(axis=0)
     middle, half = (low[1] + high[1]) / 2, max((high[1] - low[1]) / 2 + margin_y, min_half_height)
     return (low[0] - margin_x[0], high[0] + margin_x[1]), (middle - half, middle + half)
 
 
 def legend_below(owner, handles, ncol=None, y=-.03):
-    """도로 범례를 그림(owner = 축 또는 figure) 바로 아래에 한 줄로 놓는다. 흰 차선 기호가 보이도록 범례 상자는 도로색이다."""
+    # 도로 범례를 그림(owner = 축 또는 figure) 바로 아래에 한 줄로 놓는다. 흰 차선 기호가 보이도록 범례 상자는 도로색이다.
     legend = owner.legend(handles=handles, loc="upper center", bbox_to_anchor=(.5, y), ncol=ncol or len(handles),
                           frameon=True, framealpha=1, facecolor=ROAD, edgecolor=ROAD, labelcolor="white",
                           fontsize=11, handlelength=2.2, columnspacing=1.6, borderpad=.7)

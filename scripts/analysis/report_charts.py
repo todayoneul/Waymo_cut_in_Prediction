@@ -105,14 +105,15 @@ def importance():
     a.set_xlim(0,.275)
     a.set_xlabel('Decrease in AP  (top 15 of 81 features)')
     grid(a,'x')
-    title(b,'(b)  Feature selection run in Colab')
+    title(b,'(b)  Fold AP by selection step')
+    r=load(ROOT/'results/data_analysis/selection_recheck.json')
     for i,k in enumerate(['all','correlation_filtered','selected']):
-        fold=s['train_cv_average_precision'][k]
+        fold=r['fold_ap'][k]
         b.scatter(np.linspace(i-.11,i+.11,len(fold)),fold,color=SKY,s=39,zorder=3)
         b.plot([i-.23,i+.23],[np.mean(fold)]*2,color=NAVY,lw=2.4,zorder=4)
-        b.text(i,.843,f'{np.mean(fold):.3f}',ha='center',color=NAVY,fontweight='bold')
-    b.set_xticks(range(3),['All\n99','Filtered\n81','Selected\n76'])
-    b.set(xlim=(-.55,2.55),ylim=(.785,.849),ylabel='Fold AP',xlabel='Dots show folds. Lines show means.')
+        b.text(i,.857,f'{np.mean(fold):.3f}',ha='center',color=NAVY,fontweight='bold')
+    b.set_xticks(range(3),[f"All\n{r['columns']['all']}",f"Filtered\n{r['columns']['correlation_filtered']}",f"Selected\n{r['columns']['selected']}"])
+    b.set(xlim=(-.55,2.55),ylim=(.775,.864),ylabel='Fold AP',xlabel='Dots show folds. Lines show means.')
     grid(b)
     save(fig,'Fig06_importance')
 

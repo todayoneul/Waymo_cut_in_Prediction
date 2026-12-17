@@ -97,6 +97,7 @@ notebooks/source/의 .py는 앞의 세 노트북을 개발할 때 사용한 원�
 & $python scripts/train_baseline.py
 & $python scripts/analyze_data.py
 & $python scripts/analysis/pca_full_components.py
+& $python scripts/analysis/selection_recheck.py
 ~~~
 
 train_baseline.py는 Train 주행 구간 5-fold에서 5개 모델과 4개 입력을 비교해 results/baseline/metrics_train_cv.json을 만든다. 아래 표는 Windows에서 11월 29일과 12월 16일에 각각 실행해 같은 값을 얻은 결과이며 보고서의 기준이다. F1은 OOF 점수에서 F1이 가장 높은 임계값을 고른 값이다.
@@ -109,7 +110,7 @@ train_baseline.py는 Train 주행 구간 5-fold에서 5개 모델과 4개 입력
 | HGB | 0.506 / 0.513 | 0.697 / 0.664 | 0.820 / 0.752 | 0.819 / 0.752 |
 | HGB (class weight) | 0.500 / 0.521 | 0.706 / 0.669 | 0.826 / 0.767 | 0.826 / 0.769 |
 
-analyze_data.py는 같은 fold에서 원본, 표준화, 상관 필터, PCA 90%와 95%를 비교한다. pca_full_components.py는 Fold 1에서 주성분 99개를 모두 유지한 조건을 평가한다. 두 결과는 results/data_analysis/에 있으며 Windows에서 다시 실행해 fold별 AP까지 같았다. scripts/plot_results.py는 Train OOF 점수로 figures/model_results/의 그림을 만든다.
+analyze_data.py는 같은 fold에서 원본, 표준화, 상관 필터, PCA 90%와 95%를 비교한다. pca_full_components.py는 Fold 1에서 주성분 99개를 모두 유지한 조건을 평가한다. selection_recheck.py는 Colab에서 정한 상관 필터 81개와 선택 76개를 같은 fold에서 다시 평가한다. 두 결과는 results/data_analysis/에 있으며 Windows에서 다시 실행해 fold별 AP까지 같았다. scripts/plot_results.py는 Train OOF 점수로 figures/model_results/의 그림을 만든다.
 
 ### Boosting (3.3~3.6절)
 

@@ -8,7 +8,9 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import numpy as np
-from bev.train_inputs import prefix
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "06_bev"))
+from train_inputs import prefix
 
 ROOT = Path(__file__).resolve().parents[1]
 TRAIN, VAL = 117502, 29274

@@ -1,4 +1,4 @@
-"""Windows: wait for the exact training process, then verify and aggregate Train CV."""
+# Windows: 해당 학습 process가 끝나면 Train CV를 검증하고 집계한다.
 import ctypes
 from ctypes import wintypes as w
 import argparse

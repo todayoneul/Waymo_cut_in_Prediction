@@ -1,4 +1,4 @@
-"""프로젝트 폴더 경로. 데이터 위치가 바뀌면 이 파일만 고친다."""
+# 프로젝트 폴더 경로. 데이터 위치가 바뀌면 이 파일만 고친다.
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]

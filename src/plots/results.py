@@ -1,4 +1,4 @@
-"""성능 평가 그림. train 주행 구간 5-fold 교차검증의 예측값(OOF)만 사용하고 validation·test는 쓰지 않는다."""
+# 성능 평가 그림. train 주행 구간 5-fold 교차검증의 예측값(OOF)만 사용하고 validation·test는 쓰지 않는다.
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import to_rgb
@@ -50,7 +50,7 @@ def plot_model_comparison(metrics, output):
 
 
 def best_threshold(y, scores):
-    """F1이 가장 높은 임계값 (같으면 높은 값). src.dataset.validation_threshold와 같은 규칙."""
+    # F1이 가장 높은 임계값 (같으면 높은 값). src.dataset.validation_threshold와 같은 규칙.
     precision, recall, thresholds = precision_recall_curve(y, scores)
     p, r = precision[:-1], recall[:-1]
     f1 = np.divide(2 * p * r, p + r, out=np.zeros_like(p), where=(p + r) > 0)
@@ -151,11 +151,9 @@ def plot_error_breakdown(y, scores, rows, threshold, output):
 
 
 def draw_input_scene(ax, bev, sequence):
-    """모델이 보는 입력을 도로 장면처럼 그린다.
-
-    BEV의 주변 차량 칸은 회색으로 칠하고, 1 m 격자의 선 채널(Lane centerline, Road line·Road edge)은 칸 중심에 점으로 찍는다.
-    두 차량은 Sequence의 과거 1초 경로와 현재 위치·크기로 그린다.
-    """
+    # 모델이 보는 입력을 도로 장면처럼 그린다.
+    # BEV의 주변 차량 칸은 회색으로 칠하고, 1 m 격자의 선 채널(Lane centerline, Road line·Road edge)은 칸 중심에 점으로 찍는다.
+    # 두 차량은 Sequence의 과거 1초 경로와 현재 위치·크기로 그린다.
     image = np.tile(np.array(to_rgb(ROAD)), (48, 96, 1))
     image[bev[4].astype(bool)] = to_rgb(OTHER)
     ax.imshow(image, extent=(-24.5, 71.5, -23.5, 24.5), interpolation="nearest", zorder=0)
@@ -171,7 +169,7 @@ def draw_input_scene(ax, bev, sequence):
 
 
 def plot_error_examples(examples, output):
-    """examples = [(제목, bev, sequence)] 네 개."""
+    # examples = [(제목, bev, sequence)] 네 개.
     fig, axes = plt.subplots(2, 2, figsize=(12, 4.9), gridspec_kw=dict(hspace=.28, wspace=.04))
     for ax, (title, bev, sequence) in zip(axes.flat, examples):
         draw_input_scene(ax, bev, sequence)
@@ -182,4 +180,3 @@ def plot_error_examples(examples, output):
                Line2D([0], [0], color="#61778b", ls=(0, (1, 2)), lw=2, label="Lane centerline")]
     legend_below(fig, handles, ncol=6, y=.04)
     save(fig, output, "04_error_examples")
-

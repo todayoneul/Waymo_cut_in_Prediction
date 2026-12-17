@@ -1,0 +1,9 @@
+raster read in 480s; vehicles missing from raster: 3.25%
+raster centroid error (m): median 0.008
+exact positions                      cols  44  pooled AP 0.502  fold mean 0.504  fold 1 0.520
+raster positions                     cols  44  pooled AP 0.473  fold mean 0.474  fold 1 0.503
+exact positions + motion             cols  54  pooled AP 0.546  fold mean 0.546  fold 1 0.579
+raster positions + motion            cols  54  pooled AP 0.521  fold mean 0.522  fold 1 0.542
+raster motion + lanes + lead gaps    cols  62  pooled AP 0.711  fold mean 0.712  fold 1 0.722
+selected_76 (vector map)             cols  76  pooled AP 0.826  fold mean 0.825  fold 1 0.854
+seconds 722

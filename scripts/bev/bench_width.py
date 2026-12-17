@@ -1,4 +1,4 @@
-"""Experiment 4 cost on the GPU: parameters, FLOPs, train-step peak memory and time, inference latency."""
+# 실험 4의 GPU 비용: parameter 수, FLOPs, 학습 step 최대 메모리와 시간, 추론 지연
 import json
 import statistics
 import sys

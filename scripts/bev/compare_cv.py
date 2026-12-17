@@ -1,4 +1,4 @@
-"""Paired comparisons on Train outer folds only. Run from repository root."""
+# Train outer fold에서만 짝 비교한다. 저장소 루트에서 실행한다.
 import argparse
 import csv
 import json
@@ -75,7 +75,7 @@ def load(run):
 
 
 def paired_ci(y, groups, base, candidate, repeats=1000):
-    # Resample whole segments jointly. Sort once, accumulate TP at distinct score boundaries.
+    # 주행 구간 단위로 재표집한다. 한 번 정렬하고 점수 경계마다 TP를 누적한다.
     _, group = np.unique(groups, return_inverse=True)
     n = group.max()+1
     rng = np.random.default_rng(1729)

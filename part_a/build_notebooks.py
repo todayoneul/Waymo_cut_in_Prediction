@@ -1,7 +1,5 @@
-"""notebooks/source/*.py(# %% 셀 구분)를 notebooks/*.ipynb로 바꾼다. 원본은 .py이고 노트북은 여기서 만든다.
-
-사용: 저장소 루트에서 `uv run python build_notebooks.py [이름 ...]` (이름을 주지 않으면 전부)
-"""
+# notebooks/source/*.py(# %% 셀 구분)를 notebooks/*.ipynb로 바꾼다. 원본은 .py이고 노트북은 여기서 만든다.
+# 사용: 저장소 루트에서 `uv run python build_notebooks.py [이름 ...]` (이름을 주지 않으면 전부)
 import json
 import re
 import sys

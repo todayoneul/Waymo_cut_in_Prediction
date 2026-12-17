@@ -1,0 +1,5 @@
+read 403s; samples with a vehicle outside the raster in some frame: all 3.25%, positives 1.77%
+raster motion + lanes                pooled AP 0.686   bin AP 0-1s 0.845  1-2s 0.674  2-3s 0.308
+raster motion + lead gaps            pooled AP 0.558   bin AP 0-1s 0.587  1-2s 0.495  2-3s 0.203
+raster motion + lanes + lead gaps    pooled AP 0.711   bin AP 0-1s 0.851  1-2s 0.704  2-3s 0.333
+seconds 506

@@ -13,11 +13,11 @@
 
 ~~~powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-eval.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
 ~~~
 
-D를 재현할 때는 제출 ZIP의 checkpoints/bev 폴더를 저장소 루트의 같은 경로에 복사한다. 필요한 파일은 best.pt, summary.json, scaler-final.json이다. best.pt의 SHA-256은 D_test.json의 training_or_weight_hash와 같아야 한다. Git에는 가중치를 포함하지 않았다.
+GitHub에서 받은 저장소로 D를 재현할 때는 제출 ZIP의 checkpoints/bev 폴더를 저장소 루트의 같은 경로에 복사한다. 필요한 파일은 best.pt, summary.json, scaler-final.json이다. best.pt의 SHA-256은 D_test.json의 training_or_weight_hash와 같아야 한다. Git에는 가중치를 포함하지 않았다.
 
 다음 예시는 접근 승인을 받아 확보한 고정본의 상위 폴더를 D:\WaymoFull로 가정한다.
 

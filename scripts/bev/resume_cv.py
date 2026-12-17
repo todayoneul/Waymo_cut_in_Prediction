@@ -1,8 +1,7 @@
-"""Resume an interrupted Train CV run from its run.json: finished folds are kept, the rest start fresh.
-
-train.py does not save optimizer state, so an interrupted fold is moved aside and retrained from epoch 1 with
-the same seed and settings. Usage (repository root): python scripts/bev/resume_cv.py data/training_runs/<run>
-"""
+# 중단된 Train CV를 run.json에서 이어서 실행한다. 끝난 fold는 유지한다.
+# train.py는 optimizer 상태를 저장하지 않아 중단된 fold는 같은 seed와 설정으로
+# epoch 1부터 다시 학습한다.
+# 사용법(저장소 루트): python scripts/bev/resume_cv.py data/training_runs/<run>
 import argparse
 import hashlib
 import json
@@ -48,7 +47,7 @@ def main():
     if data.digests != meta["manifests_sha256"]:
         raise RuntimeError("Train manifests changed")
     if cli.workers is not None:
-        # Workers only read and decode samples; the sample order is fixed by the seed in the main process.
+        # worker는 표본 읽기만 한다. 표본 순서는 main process의 seed로 고정된다.
         args.workers = cli.workers
     device = train.pick_device(args.device)
     loader = train.make_loader(data, args.batch, args.workers, device)

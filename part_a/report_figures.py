@@ -1,9 +1,6 @@
-"""보고서에 넣을 그림 4장을 results/*.json에서 다시 그린다. 학습과 예측은 하지 않는다.
-
-보고서의 다른 그림과 맞추려고 그림 안의 글자는 영어로 쓴다. validation 수치는 그림에 넣지 않는다(train 교차검증만).
-
-사용: 저장소 루트에서 `uv run python report_figures.py` → figures/report/*.png
-"""
+# 보고서에 넣을 그림 4장을 results/*.json에서 다시 그린다. 학습과 예측은 하지 않는다.
+# 보고서의 다른 그림과 맞추려고 그림 안의 글자는 영어로 쓴다. validation 수치는 그림에 넣지 않는다(train 교차검증만).
+# 사용: 저장소 루트에서 `uv run python report_figures.py` → figures/report/*.png
 import json
 
 import common
@@ -41,7 +38,7 @@ def configure():
 
 
 def figure_comparison(stage1, stage5, extras):
-    """같은 설정에서 라이브러리·가중치만 바꾼 A0~A4와, 탐색으로 고른 설정의 교차검증 AP."""
+    # 같은 설정에서 라이브러리·가중치만 바꾼 A0~A4와, 탐색으로 고른 설정의 교차검증 AP.
     rows = [("A0", "HGB\nweighted", stage1["experiments"]["A0"]["metrics"], None, style.BLUE_DARK),
             ("A1", "XGBoost", stage1["experiments"]["A1"]["metrics"], stage1["comparisons"]["A1 vs A0"], style.BLUE_LIGHT),
             ("A2", "XGBoost\nweighted", stage1["experiments"]["A2"]["metrics"], stage1["comparisons"]["A2 vs A0"], style.BLUE_MID),
@@ -90,7 +87,7 @@ def figure_comparison(stage1, stage5, extras):
 
 
 def figure_search(stage5):
-    """라이브러리별 무작위 탐색 30회와 상위 3개 재확인."""
+    # 라이브러리별 무작위 탐색 30회와 상위 3개 재확인.
     fig, axes = plt.subplots(1, 3, figsize=(style.FULL_WIDTH, 4.1), sharey=True)
     for ax, lib in zip(axes, common.SEARCH_LIBS):
         trials = sorted((r for r in stage5["screen"] if r["lib"] == lib), key=lambda r: r["trial"])
@@ -116,7 +113,7 @@ def figure_search(stage5):
 
 
 def figure_early(stage1, stage5, report):
-    """같은 precision에서의 남은 시간별 재현율과, 2~3초 전 놓친 양성의 분리도."""
+    # 같은 precision에서의 남은 시간별 재현율과, 2~3초 전 놓친 양성의 분리도.
     fig, (left, right) = plt.subplots(1, 2, figsize=(style.FULL_WIDTH, 4.9), gridspec_kw={"width_ratios": [1.15, 1]})
     series = [("Weighted HGB", stage1["experiments"]["A0"]["at_a0_precision"], style.BLUE_DARK),
               ("Tuned LightGBM", stage5["outer_cv"]["S_lightgbm"]["at_a0_precision"], style.HIGHLIGHT)]
@@ -162,7 +159,7 @@ def figure_early(stage1, stage5, report):
 
 
 def figure_contribution(extras):
-    """TreeSHAP 평균 |기여도| 상위 15개와 최종 앙상블의 확률 보정."""
+    # TreeSHAP 평균 |기여도| 상위 15개와 최종 앙상블의 확률 보정.
     fig, (left, right) = plt.subplots(1, 2, figsize=(style.FULL_WIDTH, 5.2), gridspec_kw={"width_ratios": [1.25, 1]})
     table = {r["feature"]: r for r in extras["importance"]}
     names = extras["importance_top15_lightgbm"][::-1]

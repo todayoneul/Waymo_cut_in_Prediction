@@ -1,4 +1,4 @@
-"""과거 1초 궤적과 현재 시점 지도에서 끼어들기 예측용 feature를 계산한다 (미래 정보 없음)."""
+# 과거 1초 궤적과 현재 시점 지도에서 끼어들기 예측용 feature를 계산한다 (미래 정보 없음).
 import numpy as np
 
 X0, Y0 = 24, 24  # BEV 격자: 열 = x + 24, 행 = 24 - y (1 m/칸, 기준 차량이 원점)
@@ -25,7 +25,7 @@ def _unwrap_to_last(yaw):
 
 
 def kinematic_features(seq):
-    """두 차량의 거리·속도·가속도·방향 변화와 등속 가정 1~3초 뒤 예상 위치."""
+    # 두 차량의 거리·속도·가속도·방향 변화와 등속 가정 1~3초 뒤 예상 위치.
     s = mirrored(seq)
     ref, tg = s[:, :, 0], s[:, :, 1]
     f = {}
@@ -210,7 +210,7 @@ def _one_map_row(ref, tg, sd, bev):
 
 
 def map_features(seq, bev):
-    """현재 시점 BEV(차로 중심선, 차선, 주변 차량)에서 차로 기준 위치와 주변 공간을 계산한다."""
+    # 현재 시점 BEV(차로 중심선, 차선, 주변 차량)에서 차로 기준 위치와 주변 공간을 계산한다.
     s, side = mirrored(seq), side_of(seq)
     rows = [_one_map_row(s[i, :, 0], s[i, :, 1], side[i], bev[i]) for i in range(len(s))]
     names = list(rows[0])
@@ -220,7 +220,7 @@ def map_features(seq, bev):
 # ---------- 지도 feature를 묶음 단위로 계산 ----------
 
 def build_map_features(seq, packed_bev, batch_size=512):
-    """BEV를 한 묶음씩 풀어 지도 숫자 변수로 변환한다."""
+    # BEV를 한 묶음씩 풀어 지도 숫자 변수로 변환한다.
     batches = []
     for start in range(0, len(seq), batch_size):
         batch = slice(start, start + batch_size)

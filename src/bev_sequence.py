@@ -1,4 +1,4 @@
-"""Rasterize reviewed Waymo pairs in the reference vehicle's fixed anchor frame."""
+# 검토를 반영한 Waymo 차량 쌍을 기준 차량의 고정 좌표계로 rasterize한다.
 import csv
 import io
 import json
@@ -30,7 +30,7 @@ def _attach_targets(rows):
 
 
 def rows_by_source(dataset, splits=VALID_SPLITS):
-    """Load finalized samples and labels once, grouped by source TFRecord filename."""
+    # 확정된 표본과 label을 한 번 읽어 원본 TFRecord 파일별로 묶는다.
     allowed = set(splits)
     grouped = defaultdict(list)
     by_id = {}
@@ -57,7 +57,7 @@ def rows_by_source(dataset, splits=VALID_SPLITS):
 
 
 def shard_rows(dataset, source, split=None):
-    """Join finalized labels for one source file across train, validation, or test."""
+    # 원본 파일 하나의 train, validation, test 확정 label을 합친다.
     allowed = (split,) if split is not None else VALID_SPLITS
     with (dataset / "samples.csv").open(encoding="utf-8-sig") as handle:
         rows = [r for r in csv.DictReader(handle) if r["source_file"] == source and r["split"] in allowed]
@@ -187,7 +187,7 @@ def render(lines, frames, resolution):
 
 
 def build_archive(scenes, rows, destination, source, *, excerpt=False):
-    """Build on local temp storage and publish atomically once every expected ID is written."""
+    # 로컬 임시 폴더에서 만들고 모든 ID를 쓴 뒤 한 번에 옮긴다.
     grouped = defaultdict(list)
     for row in rows:
         grouped[row["scenario_id"]].append(row)
@@ -233,7 +233,7 @@ def build_archive(scenes, rows, destination, source, *, excerpt=False):
 
 
 def read_frames(arrays, resolution):
-    """Return (time, channel, height, width), with the static map shared across time."""
+    # (시간, channel, 높이, 너비)를 반환한다. 정적 지도는 모든 시점이 공유한다.
     maps = np.unpackbits(arrays["map_" + resolution], axis=-1)
     cars = np.unpackbits(arrays["cars_" + resolution], axis=-1)
     return np.concatenate([np.broadcast_to(maps, (len(cars), *maps.shape)), cars], axis=1)

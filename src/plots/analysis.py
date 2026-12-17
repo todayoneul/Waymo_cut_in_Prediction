@@ -1,4 +1,4 @@
-"""데이터 분석 그림 (train만 사용): 라벨 구성, feature 분포·상관, feature 선택, PCA 비교."""
+# 데이터 분석 그림 (train만 사용): 라벨 구성, feature 분포·상관, feature 선택, PCA 비교.
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
@@ -31,7 +31,7 @@ LEAD_EDGES = (1.005, 2.005)  # 진입까지 남은 시간 구간 경계. 10 Hz �
 
 
 def label_of(name):
-    """feature 코드 이름과 뜻을 함께 쓴다. 예: fwd_pred_2 · 2 s 뒤 앞뒤 거리 (등속 가정)"""
+    # feature 코드 이름과 뜻을 함께 쓴다. 예: fwd_pred_2 · 2 s 뒤 앞뒤 거리 (등속 가정)
     return f"{name} · {FEATURE_LABELS[name]}" if name in FEATURE_LABELS else name
 
 
@@ -210,4 +210,3 @@ def plot_pca(pcs, variance, labels, results, output):
     ax.set_title("Input 표현별 성능", loc="left")
     grid_lines(ax, "x")
     save(fig, output, "05_pca")
-

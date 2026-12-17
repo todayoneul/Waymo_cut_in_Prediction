@@ -1,8 +1,6 @@
-"""노트북이 함께 쓰는 함수: train 입력, 공통 fold, 실험 실행·재개, 평가, 짝 비교, bootstrap.
-
-기준 문서는 docs/plan.md다. validation·test는 다루지 않는다.
-팀 저장소(Waymo_cut_in_Prediction)는 고치지 않고 데이터 로더(src.dataset)와 baseline 모델(src.models)만 읽어 쓴다.
-"""
+# 노트북이 함께 쓰는 함수: train 입력, 공통 fold, 실험 실행·재개, 평가, 짝 비교, bootstrap.
+# 기준 문서는 docs/plan.md다. validation·test는 다루지 않는다.
+# 팀 저장소(Waymo_cut_in_Prediction)는 고치지 않고 데이터 로더(src.dataset)와 baseline 모델(src.models)만 읽어 쓴다.
 import hashlib
 import json
 import os
@@ -61,12 +59,12 @@ class TrainData:
 
 
 def load_train(data_dir=None, feature_sets=FEATURE_SETS):
-    """train만 남긴다. 입력은 X_basic 또는 X_engineered의 열이고 samples.csv의 미래 정보는 입력에 넣지 않는다."""
+    # train만 남긴다. 입력은 X_basic 또는 X_engineered의 열이고 samples.csv의 미래 정보는 입력에 넣지 않는다.
     return load_split("train", data_dir, feature_sets)
 
 
 def load_split(split, data_dir=None, feature_sets=FEATURE_SETS):
-    """한 분할만 남긴다. test는 최종 평가 전까지 읽지 않으므로 막는다."""
+    # 한 분할만 남긴다. test는 최종 평가 전까지 읽지 않으므로 막는다.
     if split not in ("train", "validation"):
         raise ValueError(f"{split}은 이 저장소에서 읽지 않는다 (train·validation만 허용).")
     data = load_dataset(Path(data_dir or DATA_DIR))
@@ -94,7 +92,7 @@ def load_split(split, data_dir=None, feature_sets=FEATURE_SETS):
 
 
 def make_folds(y, groups):
-    """baseline과 같은 GroupKFold(5) 분할. 표본별 fold 번호(1~5)와 해시를 함께 돌려준다."""
+    # baseline과 같은 GroupKFold(5) 분할. 표본별 fold 번호(1~5)와 해시를 함께 돌려준다.
     folds = list(GroupKFold(n_splits=5).split(np.zeros(len(y)), y, groups))
     fold_id = np.zeros(len(y), dtype=np.int8)
     for i, (fit, held) in enumerate(folds, 1):
@@ -141,7 +139,7 @@ EXPERIMENTS = {  # 설정 이름: (모델, 학습 fold의 음성/양성 비를 �
 
 
 def make_model(name, weight=1.0, threads=4):
-    """1단계 모델. A0는 baseline과 같은 src.models.boosting을 쓴다."""
+    # 1단계 모델. A0는 baseline과 같은 src.models.boosting을 쓴다.
     if name == "hgb":
         from src.models import boosting
         return boosting(0.07, 15, 60, 200, "balanced")
@@ -158,7 +156,7 @@ def make_model(name, weight=1.0, threads=4):
 
 
 def run_setting(label, X, data, feature_set, folds, fold_hash_value, root, threads, log=print):
-    """EXPERIMENTS의 한 설정을 한 입력에서 교차검증한다. 설정이 같으면 저장 폴더도 같아 다시 학습하지 않는다."""
+    # EXPERIMENTS의 한 설정을 한 입력에서 교차검증한다. 설정이 같으면 저장 폴더도 같아 다시 학습하지 않는다.
     name, balanced = EXPERIMENTS[label]
     fold_id = np.zeros(len(data.y), dtype=np.int8)
     for i, (_, held) in enumerate(folds, 1):
@@ -172,11 +170,9 @@ def run_setting(label, X, data, feature_set, folds, fold_hash_value, root, threa
 
 
 def run_cv(label, build, X, y, ids, folds, root, settings, threads, balanced=False, log=print):
-    """5-fold 교차검증 예측을 만든다. fold마다 예측을 저장하고, 다시 실행하면 끝난 fold는 읽기만 한다.
-
-    build(weight)는 양성 가중치 weight를 받아 학습 전 모델을 돌려준다. balanced이면 학습 fold의 음성/양성 비를 넣는다.
-    settings에는 데이터 해시·모델 설정·버전·스레드 수를 담는다. 이 값의 해시로 저장 폴더를 나눈다.
-    """
+    # 5-fold 교차검증 예측을 만든다. fold마다 예측을 저장하고, 다시 실행하면 끝난 fold는 읽기만 한다.
+    # build(weight)는 양성 가중치 weight를 받아 학습 전 모델을 돌려준다. balanced이면 학습 fold의 음성/양성 비를 넣는다.
+    # settings에는 데이터 해시·모델 설정·버전·스레드 수를 담는다. 이 값의 해시로 저장 폴더를 나눈다.
     from threadpoolctl import threadpool_limits
     key = hashlib.sha256(json.dumps(settings, sort_keys=True, default=str).encode()).hexdigest()[:16]
     folder = Path(root) / label / key
@@ -226,7 +222,7 @@ def recall_by_lead(y, scores, lead, threshold, bins=LEAD_HALF):
 
 
 def ap_by_lead(y, scores, lead, bins=LEAD_1S):
-    """해당 구간의 양성과 전체 음성만으로 계산한 AP."""
+    # 해당 구간의 양성과 전체 음성만으로 계산한 AP.
     out = {}
     for name, pick in lead_masks(y, lead, bins).items():
         sub = pick | (y == 0)
@@ -244,7 +240,7 @@ def fold_ap(y, scores, folds):
 
 
 def summarize(y, scores, lead, ref_type, folds):
-    """AP(모은 OOF), fold별 AP, OOF F1 최대 임계값 기준 지표, 나눠 보기."""
+    # AP(모은 OOF), fold별 AP, OOF F1 최대 임계값 기준 지표, 나눠 보기.
     threshold = validation_threshold(y, scores)
     out = evaluate(y, scores, threshold)
     out["fold_ap"] = fold_ap(y, scores, folds)
@@ -256,10 +252,8 @@ def summarize(y, scores, lead, ref_type, folds):
 
 
 def at_precision(y, scores, lead, target):
-    """precision이 target 이상인 지점 중 재현율이 가장 높은 지점(plan.md 4절 조기 탐지).
-
-    target은 반올림하지 않은 재현 A0 precision을 넣는다. 지점이 없으면 None.
-    """
+    # precision이 target 이상인 지점 중 재현율이 가장 높은 지점(plan.md 4절 조기 탐지).
+    # target은 반올림하지 않은 재현 A0 precision을 넣는다. 지점이 없으면 None.
     precision, recall, cut = precision_recall_curve(y, scores)
     eligible = np.flatnonzero(precision[:-1] >= target)
     if not eligible.size:
@@ -280,10 +274,8 @@ def at_precision(y, scores, lead, target):
 # ---------- 짝 비교와 bootstrap ----------
 
 class _SortedAP:
-    """한 모델의 점수 순서를 한 번 정렬해 두고, 표본 가중치만 바꿔 AP를 빠르게 계산한다.
-
-    sklearn.metrics.average_precision_score와 같은 정의다(같은 점수는 한 지점으로 묶는다).
-    """
+    # 한 모델의 점수 순서를 한 번 정렬해 두고, 표본 가중치만 바꿔 AP를 빠르게 계산한다.
+    # sklearn.metrics.average_precision_score와 같은 정의다(같은 점수는 한 지점으로 묶는다).
 
     def __init__(self, y, scores):
         order = np.argsort(-scores, kind="mergesort")
@@ -292,7 +284,7 @@ class _SortedAP:
         self.last = np.r_[np.flatnonzero(np.diff(s) != 0), len(s) - 1]  # 같은 점수 묶음의 끝
 
     def __call__(self, weights):
-        """weights: (반복 수, 표본 수) 또는 (표본 수,)."""
+        # weights: (반복 수, 표본 수) 또는 (표본 수,).
         w = np.atleast_2d(weights)[:, self.order]
         tp = np.cumsum(w * self.y, axis=1)[:, self.last]
         allp = np.cumsum(w, axis=1)[:, self.last]
@@ -303,7 +295,7 @@ class _SortedAP:
 
 
 def check_ap_function(y, scores, groups, repeats=3):
-    """직접 만든 AP가 scikit-learn과 같은지 가중치 없이·있이 확인한다. 최대 절대 차이를 돌려준다."""
+    # 직접 만든 AP가 scikit-learn과 같은지 가중치 없이·있이 확인한다. 최대 절대 차이를 돌려준다.
     ap = _SortedAP(y, scores)
     diffs = [abs(ap(np.ones(len(y)))[0] - average_precision_score(y, scores))]
     _, g = np.unique(groups, return_inverse=True)
@@ -315,7 +307,7 @@ def check_ap_function(y, scores, groups, repeats=3):
 
 
 def bootstrap_ap_diff(y, new, ref, groups, repeats=1000, seed=SEED, chunk=25):
-    """주행 구간 단위 bootstrap. 매 반복 같은 표본(가중치)으로 두 모델의 AP를 계산해 차이(new - ref)를 모은다."""
+    # 주행 구간 단위 bootstrap. 매 반복 같은 표본(가중치)으로 두 모델의 AP를 계산해 차이(new - ref)를 모은다.
     _, g = np.unique(groups, return_inverse=True)
     n_groups = g.max() + 1
     rng = np.random.default_rng(seed)
@@ -332,7 +324,7 @@ def bootstrap_ap_diff(y, new, ref, groups, repeats=1000, seed=SEED, chunk=25):
 
 
 def verdict(fold_new, fold_ref, ci):
-    """plan.md 4절: 미리 정한 설정끼리 비교할 때의 판정."""
+    # plan.md 4절: 미리 정한 설정끼리 비교할 때의 판정.
     wins = int(sum(a > b for a, b in zip(fold_new, fold_ref)))
     if wins >= 4 and ci[0] > 0:
         return wins, "개선"
@@ -342,7 +334,7 @@ def verdict(fold_new, fold_ref, ci):
 
 
 def compare(y, new, ref, groups, folds, repeats=1000):
-    """A0(ref) 대비 비교 한 줄: AP 차이, fold별 승수, bootstrap 구간, 판정."""
+    # A0(ref) 대비 비교 한 줄: AP 차이, fold별 승수, bootstrap 구간, 판정.
     fn, fr = fold_ap(y, new, folds), fold_ap(y, ref, folds)
     boot = bootstrap_ap_diff(y, new, ref, groups, repeats=repeats)
     wins, result = verdict(fn, fr, boot["ci95"])
@@ -361,10 +353,8 @@ def write_json(path, obj):
 # ---------- 탐색용 내부 분할과 한 번 학습 결과 저장 ----------
 
 def inner_split(y, groups, folds, fold):
-    """plan.md 6절: 바깥 fold(1~5)의 학습 구간을 주행 구간 단위로 내부 학습(60%)·내부 검증(20%)으로 나눈다.
-
-    StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=1729 + fold)의 첫 분할을 쓴다.
-    """
+    # plan.md 6절: 바깥 fold(1~5)의 학습 구간을 주행 구간 단위로 내부 학습(60%)·내부 검증(20%)으로 나눈다.
+    # StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=1729 + fold)의 첫 분할을 쓴다.
     from sklearn.model_selection import StratifiedGroupKFold
     fit, _ = folds[fold - 1]
     splitter = StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=SEED + fold)
@@ -375,10 +365,8 @@ def inner_split(y, groups, folds, fold):
 
 
 def run_once(root, settings, compute, log=print, name=""):
-    """한 번의 학습·예측 결과(점수, 시간, 덧붙일 정보)를 설정 해시 폴더에 저장한다. 있으면 읽기만 한다.
-
-    compute()는 (scores, seconds, extra_dict)를 돌려준다.
-    """
+    # 한 번의 학습·예측 결과(점수, 시간, 덧붙일 정보)를 설정 해시 폴더에 저장한다. 있으면 읽기만 한다.
+    # compute()는 (scores, seconds, extra_dict)를 돌려준다.
     key = hashlib.sha256(json.dumps(settings, sort_keys=True, default=str).encode()).hexdigest()[:16]
     folder = Path(root) / key
     path = folder / "scores.npz"
@@ -408,7 +396,7 @@ SEARCH_BALANCED = {"hgb": True, "xgboost": True, "lightgbm": False}
 
 
 def sample_configs(lib, n=30, seed=SEED):
-    """라이브러리별 무작위 설정 n개. seed가 같으면 같은 번호의 시도는 항상 같은 설정이다."""
+    # 라이브러리별 무작위 설정 n개. seed가 같으면 같은 번호의 시도는 항상 같은 설정이다.
     rng = np.random.default_rng([seed, SEARCH_LIBS.index(lib)])
     log_uniform = lambda lo, hi: float(np.exp(rng.uniform(np.log(lo), np.log(hi))))
     configs = []
@@ -460,7 +448,7 @@ def positive_weight(lib, y_fit):
 
 
 def fit_early_stopping(lib, c, X_fit, y_fit, X_val, y_val, threads=8):
-    """내부 검증 AP로 반복 수를 정한다. (내부 검증 점수, 최적 반복 수, 실제 학습한 반복 수)를 돌려준다."""
+    # 내부 검증 AP로 반복 수를 정한다. (내부 검증 점수, 최적 반복 수, 실제 학습한 반복 수)를 돌려준다.
     from threadpoolctl import threadpool_limits
     weight = positive_weight(lib, y_fit)
     with threadpool_limits(limits=threads):
@@ -499,10 +487,8 @@ def fit_early_stopping(lib, c, X_fit, y_fit, X_val, y_val, threads=8):
 
 
 def run_chosen(lib, chosen, X, data, feature_set, folds, fold_hash_value, root, threads=10, log=print):
-    """5단계에서 확정한 설정(chosen: results/stage5_search.json의 chosen[lib])을 한 입력에서 바깥 5-fold로 돌린다.
-
-    저장 설정은 tuning 노트북의 본평가와 같아, 선택 76개에서는 5단계 예측을 그대로 읽는다.
-    """
+    # 5단계에서 확정한 설정(chosen: results/stage5_search.json의 chosen[lib])을 한 입력에서 바깥 5-fold로 돌린다.
+    # 저장 설정은 tuning 노트북의 본평가와 같아, 선택 76개에서는 5단계 예측을 그대로 읽는다.
     fold_id = np.zeros(len(data.y), dtype=np.int8)
     for i, (_, held) in enumerate(folds, 1):
         fold_id[held] = i
@@ -527,12 +513,12 @@ def sigmoid(z):
 
 
 def undo_weight(p, factor):
-    """양성 가중치나 음성 undersampling으로 양성 odds가 factor배 커진 확률을 되돌린다: logit − log(factor)."""
+    # 양성 가중치나 음성 undersampling으로 양성 odds가 factor배 커진 확률을 되돌린다: logit − log(factor).
     return sigmoid(logit(p) - np.log(factor))
 
 
 class UnderSampled:
-    """학습 fold의 음성을 양성:음성 = 1:ratio로 줄여 base를 학습하고, 예측 확률은 줄인 배수만큼 되돌린다."""
+    # 학습 fold의 음성을 양성:음성 = 1:ratio로 줄여 base를 학습하고, 예측 확률은 줄인 배수만큼 되돌린다.
 
     def __init__(self, base, ratio, seed=SEED):
         self.base, self.ratio, self.seed = base, ratio, seed

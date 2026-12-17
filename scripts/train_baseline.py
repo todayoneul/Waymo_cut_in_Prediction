@@ -2,12 +2,10 @@
 # requires-python = ">=3.12"
 # dependencies = ["numpy==2.5.5", "scikit-learn==1.9.1"]
 # ///
-"""공통 baseline: 같은 분할에서 입력(기본 8 / 움직임 64 / 선택 목록 / 전체 99)과 기본 ML 모델을 비교한다.
-
-- MODE = "train_cv"   : train 내부 주행 구간(segment_id) 5-fold 교차검증만 실행 (validation·test 비접근)
-- MODE = "validation" : train으로 학습하고 validation으로 모델 설정·임계값 선택
-- MODE = "final_test" : validation에서 고른 설정·임계값으로 test를 마지막에 1회 평가
-"""
+# 공통 baseline: 같은 분할에서 입력(기본 8 / 움직임 64 / 선택 목록 / 전체 99)과 기본 ML 모델을 비교한다.
+# - MODE = "train_cv"   : train 내부 주행 구간(segment_id) 5-fold 교차검증만 실행 (validation·test 비접근)
+# - MODE = "validation" : train으로 학습하고 validation으로 모델 설정·임계값 선택
+# - MODE = "final_test" : validation에서 고른 설정·임계값으로 test를 마지막에 1회 평가
 import json
 import sys
 from pathlib import Path
@@ -44,7 +42,7 @@ def make_rf():
 
 
 def detail_metrics(y, scores, threshold, rows):
-    """기본 지표에 리드타임 구간별 재현율과 기준 차량 종류별 AP를 함께 계산한다."""
+    # 기본 지표에 리드타임 구간별 재현율과 기준 차량 종류별 AP를 함께 계산한다.
     out = evaluate(y, scores, threshold)
     lead = np.array([float(r["lead_time_s"]) if r["lead_time_s"] else np.nan for r in rows])
     out["recall_by_lead_time"] = {}
@@ -60,7 +58,7 @@ def detail_metrics(y, scores, threshold, rows):
 
 
 def run_train_cv(inputs, y, rows, train_mask):
-    """train 안에서 주행 구간 단위 5-fold OOF 예측으로 모델·입력별 기준 성능을 비교한다."""
+    # train 안에서 주행 구간 단위 5-fold OOF 예측으로 모델·입력별 기준 성능을 비교한다.
     tr_idx = np.flatnonzero(train_mask)
     y_tr = y[tr_idx]
     rows_tr = [rows[i] for i in tr_idx]

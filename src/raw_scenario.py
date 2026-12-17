@@ -1,4 +1,4 @@
-"""Waymo Motion 원본(TFRecord 안의 Scenario)을 읽고 차량 좌표를 다루는 함수."""
+# Waymo Motion 원본(TFRecord 안의 Scenario)을 읽고 차량 좌표를 다루는 함수.
 import struct
 
 import numpy as np
@@ -53,7 +53,7 @@ def map_items(scene):
 
 
 def frame_of(state):
-    """기준 차량의 한 시점을 원점, 진행 방향을 +x로 하는 좌표 변환."""
+    # 기준 차량의 한 시점을 원점, 진행 방향을 +x로 하는 좌표 변환.
     x, y, heading = state[0], state[1], state[2]
     c, s = np.cos(heading), np.sin(heading)
     rotation = np.array([[c, -s], [s, c]])

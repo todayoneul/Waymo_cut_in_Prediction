@@ -1,4 +1,4 @@
-"""트리 부스팅 설정 선택과 주행 구간 단위 bootstrap 신뢰구간."""
+# 트리 부스팅 설정 선택과 주행 구간 단위 bootstrap 신뢰구간.
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import average_precision_score

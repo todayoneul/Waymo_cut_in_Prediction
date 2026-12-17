@@ -1,4 +1,4 @@
-"""Read only the Train or Validation rows of the team's combined feature archive (never the Test rows)."""
+# 팀 통합 feature 파일에서 Train 또는 Validation 행만 읽는다(Test 행은 읽지 않음).
 from pathlib import Path
 from zipfile import ZipFile
 import numpy as np
@@ -19,7 +19,7 @@ def prefix(archive, name, n):
         return np.frombuffer(buf, dtype=dtype, count=count).reshape(n, *shape[1:])
 
 
-# inputs.npz stores Train rows first, then Validation, then Test. Only the leading rows are read.
+# inputs.npz는 Train, Validation, Test 순서로 저장되어 앞쪽 행만 읽는다.
 SPLITS = {"train": (0, 117502), "validation": (117502, 29274)}
 
 

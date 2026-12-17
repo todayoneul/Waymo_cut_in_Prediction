@@ -1,4 +1,4 @@
-"""Verify BEV sequence manifests against the local reviewed table and split plan."""
+# BEV 시계열 manifest를 검토 반영 표 및 분할 계획과 대조한다.
 import argparse
 import csv
 import hashlib
@@ -76,4 +76,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

@@ -1,4 +1,4 @@
-"""Compare the masking effect by current-frame other-vehicle footprint (Train only)."""
+# 현재 frame의 주변 차량 점유 면적별로 가림 효과를 비교한다 (Train만 사용).
 from pathlib import Path
 from zipfile import ZipFile
 import io

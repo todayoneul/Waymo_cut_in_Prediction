@@ -1,0 +1,36 @@
+{
+  "n": 24404,
+  "ap": 0.8447160598298477,
+  "auc": 0.9877727908742728,
+  "threshold": 0.26851320266723633,
+  "precision": 0.7647058823529411,
+  "recall": 0.7669616519174042,
+  "f1": 0.7658321060382917,
+  "tp": 260,
+  "fp": 80,
+  "fn": 79,
+  "tn": 23985,
+  "bins": [
+    [
+      72,
+      73
+    ],
+    [
+      117,
+      133
+    ],
+    [
+      71,
+      133
+    ]
+  ],
+  "sample_hash": "01948377b2c1eef90022f39b303cfc9576b5547daf5b1a9644d591f19971ac08",
+  "model": "B",
+  "model_name": "Residual MLP + Gap (83)",
+  "features": 83,
+  "split": "test",
+  "training_or_weight_hash": "3880a97a7cdc588634580f2854f7ee6f0e022aa640aecfb4caaa171d734bd147",
+  "positives": 339,
+  "segments": 2203,
+  "missing_lead": 0
+}

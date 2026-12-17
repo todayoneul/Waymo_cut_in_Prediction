@@ -114,6 +114,8 @@ def main():
         s = {k: s[k] for k in s.files}
     y, lead = s["label"], s["lead_time_s"]
     ok = True
+    print("예시 표본은 Validation에서 진입 시점별 양성 40건씩과 무작위 음성 280건을 뽑은 것이다.")
+    print("무작위 음성은 대부분 구분하기 쉬워 AP가 전체 Validation보다 높게 나오므로, 성능은 보고서 Table 6과 Table 23을 기준으로 한다.")
     if "A" in a.models:
         meta = json.loads((ROOT / "checkpoints/boosting/meta.json").read_text("utf8"))
         score = predict_boosting(ROOT / "checkpoints/boosting", s["X_selected"])
